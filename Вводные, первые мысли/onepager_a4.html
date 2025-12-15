@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьерный путь — One Pager A4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --primary-dark: #134b61;
+            --accent: #57c5b6;
+            --accent-light: #a8e6cf;
+            --warning: #ef4444;
+            --success: #22c55e;
+            --bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            padding: 10mm;
+            background: white;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 9px;
+            display: inline-block;
+        }
+
+        .badge small {
+            display: block;
+            font-weight: 400;
+            font-size: 7px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        /* Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        /* Cards */
+        .card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .card-icon {
+            font-size: 16px;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* Problem */
+        .problem-card { border-left: 3px solid var(--warning); }
+        
+        .problem-list {
+            display: grid;
+            gap: 5px;
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-size: 9px;
+        }
+
+        .problem-item::before {
+            content: "✕";
+            color: var(--warning);
+            font-weight: 700;
+            font-size: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Solution */
+        .solution-card { border-left: 3px solid var(--success); }
+
+        .solution-list {
+            display: grid;
+            gap: 5px;
+        }
+
+        .solution-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-size: 9px;
+        }
+
+        .solution-item::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 700;
+            font-size: 9px;
+            flex-shrink: 0;
+        }
+
+        /* Ecosystem */
+        .ecosystem-card {
+            border-left: 3px solid var(--primary);
+        }
+
+        .ecosystem-item {
+            text-align: center;
+            padding: 8px 4px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .ecosystem-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .ecosystem-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 8px;
+            color: var(--text);
+        }
+
+        .ecosystem-desc {
+            font-size: 7px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* Features */
+        .features-card { border-left: 3px solid #f59e0b; }
+
+        .feature-list {
+            display: grid;
+            gap: 4px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9px;
+            padding: 4px 6px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        .feature-item span:first-child {
+            font-size: 12px;
+        }
+
+        /* Value */
+        .value-card { border-left: 3px solid #8b5cf6; }
+
+        .value-list {
+            display: grid;
+            gap: 4px;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-size: 9px;
+        }
+
+        .value-item span:first-child {
+            font-size: 11px;
+        }
+
+        /* Stats */
+        .stats-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+        }
+
+        .stats-card .card-title { color: white; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 6px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 6px;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--accent-light);
+        }
+
+        .stat-label {
+            font-size: 7px;
+            opacity: 0.9;
+        }
+
+        /* CTA */
+        .cta-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, var(--accent) 0%, #2dd4bf 100%);
+            color: white;
+            border: none;
+        }
+
+        .cta-card .card-title { color: white; }
+
+        .cta-steps {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cta-step {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 6px;
+        }
+
+        .step-number {
+            width: 18px;
+            height: 18px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 9px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 8px;
+            font-weight: 500;
+        }
+
+        /* Contact */
+        .contact-card { border-left: 3px solid #ec4899; }
+
+        .contact-grid {
+            display: grid;
+            gap: 4px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9px;
+        }
+
+        .contact-item span:first-child {
+            font-size: 11px;
+        }
+
+        /* Print */
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .page { padding: 0; width: 100%; height: 100%; }
+        }
+
+        /* Screen preview */
+        @media screen {
+            body {
+                background: #e5e7eb;
+                padding: 20px;
+            }
+            .page {
+                box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon">КП</div>
+                <div class="logo-text">
+                    <h1>Карьерный путь</h1>
+                    <p>Платформа профессиональной навигации для школьников</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="badge">
+                    Гимназия Сколково
+                    <small>пилотный проект 2025</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Problem & Solution -->
+        <div class="grid-2">
+            <div class="card problem-card">
+                <div class="card-header">
+                    <span class="card-icon">⚠️</span>
+                    <h2 class="card-title">Проблема</h2>
+                </div>
+                <div class="problem-list">
+                    <div class="problem-item">Ребёнок не понимает свой потенциал и сильные стороны</div>
+                    <div class="problem-item">Слишком много информации: ВУЗы, предметы, курсы, профессии</div>
+                    <div class="problem-item">Мир профессий непонятен — нет реальных примеров</div>
+                    <div class="problem-item">Школы не могут помочь в профориентации системно</div>
+                </div>
+            </div>
+
+            <div class="card solution-card">
+                <div class="card-header">
+                    <span class="card-icon">💡</span>
+                    <h2 class="card-title">Решение</h2>
+                </div>
+                <div class="solution-list">
+                    <div class="solution-item">Профориентационное тестирование и анализ склонностей</div>
+                    <div class="solution-item">Персональный профиль с портфолио и дорожной картой</div>
+                    <div class="solution-item">Навигация по 295+ ВУЗам и 100+ компаниям Сколково</div>
+                    <div class="solution-item">Экскурсии, стажировки и знакомство с профессиями</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ecosystem -->
+        <div class="card ecosystem-card" style="margin-bottom: 10px;">
+            <div class="card-header">
+                <span class="card-icon">🌐</span>
+                <h2 class="card-title">Экосистема платформы — 5 участников</h2>
+            </div>
+            <div class="grid-5">
+                <div class="ecosystem-item">
+                    <div class="ecosystem-icon">🎓</div>
+                    <div class="ecosystem-name">Студенты</div>
+                    <div class="ecosystem-desc">Главные участники</div>
+                </div>
+                <div class="ecosystem-item">
+                    <div class="ecosystem-icon">🏫</div>
+                    <div class="ecosystem-name">Школы</div>
+                    <div class="ecosystem-desc">Наставники</div>
+                </div>
+                <div class="ecosystem-item">
+                    <div class="ecosystem-icon">🎯</div>
+                    <div class="ecosystem-name">ВУЗы</div>
+                    <div class="ecosystem-desc">Направление</div>
+                </div>
+                <div class="ecosystem-item">
+                    <div class="ecosystem-icon">🏢</div>
+                    <div class="ecosystem-name">Компании</div>
+                    <div class="ecosystem-desc">Маяки пути</div>
+                </div>
+                <div class="ecosystem-item">
+                    <div class="ecosystem-icon">📚</div>
+                    <div class="ecosystem-name">Доп. образование</div>
+                    <div class="ecosystem-desc">Навыки</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features, Value, Stats -->
+        <div class="grid-3">
+            <div class="card features-card">
+                <div class="card-header">
+                    <span class="card-icon">⚡</span>
+                    <h2 class="card-title">Инструменты</h2>
+                </div>
+                <div class="feature-list">
+                    <div class="feature-item"><span>🧭</span> Профориентационный компас</div>
+                    <div class="feature-item"><span>🌊</span> Океан российских ВУЗов</div>
+                    <div class="feature-item"><span>🗺️</span> Карта карьерных траекторий</div>
+                    <div class="feature-item"><span>📊</span> Портфолио достижений</div>
+                </div>
+            </div>
+
+            <div class="card value-card">
+                <div class="card-header">
+                    <span class="card-icon">✨</span>
+                    <h2 class="card-title">Ценность для гимназии</h2>
+                </div>
+                <div class="value-list">
+                    <div class="value-item"><span>🏆</span><span>Инновационный инструмент профориентации</span></div>
+                    <div class="value-item"><span>📈</span><span>Осознанный выбор у студентов</span></div>
+                    <div class="value-item"><span>🤝</span><span>Интеграция с экосистемой Сколково</span></div>
+                    <div class="value-item"><span>🚀</span><span>Масштабируемая модель</span></div>
+                </div>
+            </div>
+
+            <div class="card stats-card">
+                <div class="card-header">
+                    <span class="card-icon">📊</span>
+                    <h2 class="card-title">Готовность MVP</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">295+</div>
+                        <div class="stat-label">ВУЗов России</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">компаний</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">направлений</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">регионов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <div class="card cta-card">
+                <div class="card-header">
+                    <span class="card-icon">🚀</span>
+                    <h2 class="card-title">Следующие шаги</h2>
+                </div>
+                <div class="cta-steps">
+                    <div class="cta-step">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Демонстрация платформы руководству</div>
+                    </div>
+                    <div class="cta-step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Пилот в 7-9 классах гимназии</div>
+                    </div>
+                    <div class="cta-step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Масштабирование на всю гимназию</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card contact-card">
+                <div class="card-header">
+                    <span class="card-icon">📞</span>
+                    <h2 class="card-title">Контакты</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item"><span>🌐</span><span>PathCareer.ru</span></div>
+                    <div class="contact-item"><span>📧</span><span>info@pathcareer.ru</span></div>
+                    <div class="contact-item"><span>📍</span><span>Сколково, Москва</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

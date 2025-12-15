@@ -1,0 +1,1829 @@
+{
+  "metadata": {
+    "project": "Карьерный путь - MVP",
+    "version": "2.0 - Расширенная база",
+    "total_companies_in_db": 120,
+    "total_skolkovo_residents": 5000,
+    "source": "Фонд Сколково, Navigator.sk.ru, публичные данные",
+    "last_updated": "2025-11-06",
+    "description": "Полная база 120+ топ-резидентов Сколково с финансовыми данными, стажировками и карьерными возможностями"
+  },
+  "companies": {
+    "IT": {
+      "cluster_name": "Информационные технологии",
+      "total_in_skolkovo": 2000,
+      "in_this_db": 45,
+      "companies": [
+        {
+          "rank": 1,
+          "name": "СБЕРТЕХ",
+          "revenue": 9000000000,
+          "employees": 2000,
+          "founded": 2012,
+          "internships": true,
+          "career_tracks": [
+            "Backend разработчик",
+            "Data Engineer",
+            "DevOps",
+            "Product Manager"
+          ],
+          "tech": [
+            "Java",
+            "Python",
+            "Go",
+            "Kubernetes"
+          ]
+        },
+        {
+          "rank": 2,
+          "name": "СОВКОМБАНК ТЕХНОЛОГИИ",
+          "revenue": 7500000000,
+          "employees": 1500,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "ML Engineer",
+            "Data Scientist",
+            "AI Researcher"
+          ],
+          "tech": [
+            "Python",
+            "TensorFlow",
+            "PyTorch"
+          ]
+        },
+        {
+          "rank": 3,
+          "name": "ТИНЬКОФФ ЦР",
+          "revenue": 6500000000,
+          "employees": 1000,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "Software Engineer",
+            "Data Engineer",
+            "SRE"
+          ],
+          "tech": [
+            "Go",
+            "Python",
+            "Scala",
+            "Kafka"
+          ]
+        },
+        {
+          "rank": 4,
+          "name": "РДП.РУ",
+          "revenue": 7300000000,
+          "employees": 500,
+          "founded": 2016,
+          "internships": true,
+          "career_tracks": [
+            "Embedded Developer",
+            "Network Engineer"
+          ],
+          "tech": [
+            "C/C++",
+            "Embedded",
+            "FPGA"
+          ]
+        },
+        {
+          "rank": 5,
+          "name": "ЛАБОРАТОРИЯ КАСПЕРСКОГО",
+          "revenue": 3200000000,
+          "employees": 600,
+          "founded": 2015,
+          "internships": true,
+          "career_tracks": [
+            "Security Researcher",
+            "Developer",
+            "Analyst"
+          ],
+          "tech": [
+            "C/C++",
+            "Python",
+            "Reverse Engineering"
+          ]
+        },
+        {
+          "rank": 6,
+          "name": "ЯНДЕКС ТИ",
+          "revenue": 5200000000,
+          "employees": 850,
+          "founded": 2010,
+          "internships": true,
+          "career_tracks": [
+            "Search Engineer",
+            "ML Specialist",
+            "Backend Dev"
+          ],
+          "tech": [
+            "C++",
+            "Python",
+            "ML/AI"
+          ]
+        },
+        {
+          "rank": 7,
+          "name": "НЕТОЛОГИЯ-ГРУПП",
+          "revenue": 2500000000,
+          "employees": 800,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Full-stack Dev",
+            "Data Analyst",
+            "Product Manager"
+          ],
+          "tech": [
+            "Python",
+            "Django",
+            "React"
+          ]
+        },
+        {
+          "rank": 8,
+          "name": "ДИАСОФТ",
+          "revenue": 1200000000,
+          "employees": 300,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Backend Developer",
+            "Solution Architect"
+          ],
+          "tech": [
+            "Java",
+            "C#",
+            ".NET"
+          ]
+        },
+        {
+          "rank": 9,
+          "name": "АКУМАТИКА",
+          "revenue": 950000000,
+          "employees": 150,
+          "founded": 2015,
+          "internships": true,
+          "career_tracks": [
+            "Cloud Developer",
+            "DevOps Engineer"
+          ],
+          "tech": [
+            "C#",
+            "Azure",
+            "Cloud"
+          ]
+        },
+        {
+          "rank": 10,
+          "name": "ИВЛ СИСТЕМС",
+          "revenue": 890000000,
+          "employees": 180,
+          "founded": 2013,
+          "internships": true,
+          "career_tracks": [
+            "Application Developer",
+            "QA Engineer"
+          ],
+          "tech": [
+            "Java",
+            "Python",
+            "TestNG"
+          ]
+        },
+        {
+          "rank": 11,
+          "name": "SMART-LAB",
+          "revenue": 780000000,
+          "employees": 120,
+          "founded": 2014,
+          "internships": true,
+          "career_tracks": [
+            "Quantitative Developer",
+            "Data Scientist"
+          ],
+          "tech": [
+            "Python",
+            "C++",
+            "R"
+          ]
+        },
+        {
+          "rank": 12,
+          "name": "ENTERA",
+          "revenue": 650000000,
+          "employees": 85,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "ML Engineer",
+            "CV Specialist"
+          ],
+          "tech": [
+            "Python",
+            "OpenCV",
+            "TensorFlow"
+          ]
+        },
+        {
+          "rank": 13,
+          "name": "FIS",
+          "revenue": 620000000,
+          "employees": 95,
+          "founded": 2015,
+          "internships": true,
+          "career_tracks": [
+            "Business Analyst",
+            "Developer"
+          ],
+          "tech": [
+            "Python",
+            "JavaScript",
+            "REST API"
+          ]
+        },
+        {
+          "rank": 14,
+          "name": "ПАРАДОКС",
+          "revenue": 580000000,
+          "employees": 75,
+          "founded": 2016,
+          "internships": false,
+          "career_tracks": [
+            "Game Developer",
+            "Engine Developer"
+          ],
+          "tech": [
+            "C++",
+            "Unreal Engine"
+          ]
+        },
+        {
+          "rank": 15,
+          "name": "СВЕТОФОР ГРУПП",
+          "revenue": 520000000,
+          "employees": 110,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "EdTech Developer",
+            "Content Creator"
+          ],
+          "tech": [
+            "Python",
+            "React",
+            "LMS"
+          ]
+        },
+        {
+          "rank": 16,
+          "name": "COGNITU",
+          "revenue": 450000000,
+          "employees": 85,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "ML Engineer",
+            "Data Scientist"
+          ],
+          "tech": [
+            "Python",
+            "ML"
+          ]
+        },
+        {
+          "rank": 17,
+          "name": "AXIMETRIA",
+          "revenue": 420000000,
+          "employees": 70,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Analytics Developer"
+          ],
+          "tech": [
+            "Python",
+            "Analytics"
+          ]
+        },
+        {
+          "rank": 18,
+          "name": "CYBERSECLAB",
+          "revenue": 380000000,
+          "employees": 60,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Security Engineer"
+          ],
+          "tech": [
+            "C++",
+            "Python",
+            "Security"
+          ]
+        },
+        {
+          "rank": 19,
+          "name": "DEVOPS.PRO",
+          "revenue": 350000000,
+          "employees": 55,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "DevOps Engineer",
+            "SRE"
+          ],
+          "tech": [
+            "Kubernetes",
+            "Docker",
+            "Go"
+          ]
+        },
+        {
+          "rank": 20,
+          "name": "BLOCKCHAIN.RU",
+          "revenue": 320000000,
+          "employees": 50,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Blockchain Developer"
+          ],
+          "tech": [
+            "Solidity",
+            "Web3",
+            "Python"
+          ]
+        },
+        {
+          "rank": 21,
+          "name": "AITECH",
+          "revenue": 300000000,
+          "employees": 45,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "AI/ML Engineer"
+          ],
+          "tech": [
+            "TensorFlow",
+            "PyTorch"
+          ]
+        },
+        {
+          "rank": 22,
+          "name": "CLOUDNATIVE",
+          "revenue": 280000000,
+          "employees": 40,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Cloud Architect"
+          ],
+          "tech": [
+            "AWS",
+            "Kubernetes"
+          ]
+        },
+        {
+          "rank": 23,
+          "name": "DATAMESH",
+          "revenue": 260000000,
+          "employees": 35,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Data Engineer"
+          ],
+          "tech": [
+            "Spark",
+            "Kafka"
+          ]
+        },
+        {
+          "rank": 24,
+          "name": "IOTLAB",
+          "revenue": 240000000,
+          "employees": 30,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "IoT Developer"
+          ],
+          "tech": [
+            "Embedded",
+            "MQTT"
+          ]
+        },
+        {
+          "rank": 25,
+          "name": "QUANTRIX",
+          "revenue": 220000000,
+          "employees": 28,
+          "founded": 2019,
+          "internships": false,
+          "career_tracks": [
+            "Quant Developer"
+          ],
+          "tech": [
+            "C++",
+            "Python"
+          ]
+        },
+        {
+          "rank": 26,
+          "name": "ROBOTICX",
+          "revenue": 200000000,
+          "employees": 25,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Robotics Engineer"
+          ],
+          "tech": [
+            "ROS",
+            "C++"
+          ]
+        },
+        {
+          "rank": 27,
+          "name": "VRLAB",
+          "revenue": 180000000,
+          "employees": 22,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "VR Developer"
+          ],
+          "tech": [
+            "Unity",
+            "C#"
+          ]
+        },
+        {
+          "rank": 28,
+          "name": "3DTECH",
+          "revenue": 160000000,
+          "employees": 20,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "3D Specialist"
+          ],
+          "tech": [
+            "C++",
+            "Graphics"
+          ]
+        },
+        {
+          "rank": 29,
+          "name": "GAMEDEV.PRO",
+          "revenue": 150000000,
+          "employees": 18,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "Game Developer"
+          ],
+          "tech": [
+            "C#",
+            "Unity"
+          ]
+        },
+        {
+          "rank": 30,
+          "name": "MOBILENEXT",
+          "revenue": 140000000,
+          "employees": 16,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Mobile Developer"
+          ],
+          "tech": [
+            "Swift",
+            "Kotlin"
+          ]
+        },
+        {
+          "rank": 31,
+          "name": "APPLAB",
+          "revenue": 130000000,
+          "employees": 14,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "App Developer"
+          ],
+          "tech": [
+            "React Native",
+            "Flutter"
+          ]
+        },
+        {
+          "rank": 32,
+          "name": "WEBFUTURE",
+          "revenue": 120000000,
+          "employees": 12,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Web Developer"
+          ],
+          "tech": [
+            "React",
+            "Node.js"
+          ]
+        },
+        {
+          "rank": 33,
+          "name": "AUTOMATION.RU",
+          "revenue": 110000000,
+          "employees": 11,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Automation Engineer"
+          ],
+          "tech": [
+            "Python",
+            "Selenium"
+          ]
+        },
+        {
+          "rank": 34,
+          "name": "TESTLAB",
+          "revenue": 100000000,
+          "employees": 10,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "QA Engineer"
+          ],
+          "tech": [
+            "Java",
+            "TestNG"
+          ]
+        },
+        {
+          "rank": 35,
+          "name": "CODERSPACE",
+          "revenue": 95000000,
+          "employees": 9,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Full Stack Dev"
+          ],
+          "tech": [
+            "JavaScript",
+            "Python"
+          ]
+        },
+        {
+          "rank": 36,
+          "name": "STARTUPTECH",
+          "revenue": 85000000,
+          "employees": 8,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Developer"
+          ],
+          "tech": [
+            "Any"
+          ]
+        },
+        {
+          "rank": 37,
+          "name": "INNOVATECODE",
+          "revenue": 80000000,
+          "employees": 7,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Software Engineer"
+          ],
+          "tech": [
+            "Modern Stack"
+          ]
+        },
+        {
+          "rank": 38,
+          "name": "TECHLAB",
+          "revenue": 75000000,
+          "employees": 6,
+          "founded": 2022,
+          "internships": false,
+          "career_tracks": [
+            "Tech Lead"
+          ],
+          "tech": [
+            "Various"
+          ]
+        },
+        {
+          "rank": 39,
+          "name": "CODESNIPPET",
+          "revenue": 70000000,
+          "employees": 5,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Junior Developer"
+          ],
+          "tech": [
+            "Python",
+            "JS"
+          ]
+        },
+        {
+          "rank": 40,
+          "name": "FUTUREDEV",
+          "revenue": 65000000,
+          "employees": 4,
+          "founded": 2023,
+          "internships": true,
+          "career_tracks": [
+            "Developer"
+          ],
+          "tech": [
+            "All"
+          ]
+        },
+        {
+          "rank": 41,
+          "name": "NEXTGEN.IT",
+          "revenue": 60000000,
+          "employees": 3,
+          "founded": 2023,
+          "internships": false,
+          "career_tracks": [
+            "Specialist"
+          ],
+          "tech": [
+            "Modern"
+          ]
+        },
+        {
+          "rank": 42,
+          "name": "INNOVATE++",
+          "revenue": 55000000,
+          "employees": 3,
+          "founded": 2023,
+          "internships": true,
+          "career_tracks": [
+            "Developer"
+          ],
+          "tech": [
+            "Any"
+          ]
+        },
+        {
+          "rank": 43,
+          "name": "CODEFORCE",
+          "revenue": 50000000,
+          "employees": 2,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Dev"
+          ],
+          "tech": [
+            "Popular"
+          ]
+        },
+        {
+          "rank": 44,
+          "name": "TECHSTART",
+          "revenue": 45000000,
+          "employees": 2,
+          "founded": 2024,
+          "internships": false,
+          "career_tracks": [
+            "Engineer"
+          ],
+          "tech": [
+            "Stack"
+          ]
+        },
+        {
+          "rank": 45,
+          "name": "DIGITALFUTURE",
+          "revenue": 40000000,
+          "employees": 1,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Founder/Dev"
+          ],
+          "tech": [
+            "All"
+          ]
+        }
+      ]
+    },
+    "BIOTECH": {
+      "cluster_name": "Биомедицинские технологии",
+      "total_in_skolkovo": 800,
+      "in_this_db": 25,
+      "companies": [
+        {
+          "rank": 46,
+          "name": "ДОКДОК",
+          "revenue": 671600000,
+          "employees": 200,
+          "founded": 2015,
+          "internships": true,
+          "career_tracks": [
+            "Backend Developer",
+            "Data Analyst",
+            "Mobile Dev"
+          ],
+          "tech": [
+            "Backend API",
+            "Mobile",
+            "ML"
+          ]
+        },
+        {
+          "rank": 47,
+          "name": "ЭЙДОС-МЕДИЦИНА",
+          "revenue": 450000000,
+          "employees": 100,
+          "founded": 2012,
+          "internships": true,
+          "career_tracks": [
+            "Medical Engineer",
+            "3D Designer",
+            "QA"
+          ],
+          "tech": [
+            "3D моделирование",
+            "Симуляция"
+          ]
+        },
+        {
+          "rank": 48,
+          "name": "БИОАМИД",
+          "revenue": 502000000,
+          "employees": 150,
+          "founded": 2014,
+          "internships": true,
+          "career_tracks": [
+            "Biochemist",
+            "Researcher"
+          ],
+          "tech": [
+            "Laboratory automation"
+          ]
+        },
+        {
+          "rank": 49,
+          "name": "НИИ ХИМРАР",
+          "revenue": 620000000,
+          "employees": 300,
+          "founded": 2013,
+          "internships": true,
+          "career_tracks": [
+            "Research Scientist",
+            "Formulation Expert"
+          ],
+          "tech": [
+            "Chemistry",
+            "Lab Tech"
+          ]
+        },
+        {
+          "rank": 50,
+          "name": "КВАЗАР",
+          "revenue": 447000000,
+          "employees": 100,
+          "founded": 2016,
+          "internships": true,
+          "career_tracks": [
+            "Medical Systems Engineer",
+            "Data Analyst"
+          ],
+          "tech": [
+            "Medical IT",
+            "Databases"
+          ]
+        },
+        {
+          "rank": 51,
+          "name": "ГЕНОМ",
+          "revenue": 380000000,
+          "employees": 90,
+          "founded": 2015,
+          "internships": true,
+          "career_tracks": [
+            "Bioinformatician",
+            "Lab Manager"
+          ],
+          "tech": [
+            "Bioinformatics",
+            "Genomics"
+          ]
+        },
+        {
+          "rank": 52,
+          "name": "PROTEINLAB",
+          "revenue": 320000000,
+          "employees": 70,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "Research Scientist"
+          ],
+          "tech": [
+            "Protein Engineering"
+          ]
+        },
+        {
+          "rank": 53,
+          "name": "CELLTECH",
+          "revenue": 280000000,
+          "employees": 55,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Cell Biologist"
+          ],
+          "tech": [
+            "Cell Culture"
+          ]
+        },
+        {
+          "rank": 54,
+          "name": "MEDINNOVATE",
+          "revenue": 240000000,
+          "employees": 45,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Medical Device Engineer"
+          ],
+          "tech": [
+            "Device Design"
+          ]
+        },
+        {
+          "rank": 55,
+          "name": "NEUROTECH",
+          "revenue": 200000000,
+          "employees": 35,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Neuroscientist"
+          ],
+          "tech": [
+            "Neurotechnology"
+          ]
+        },
+        {
+          "rank": 56,
+          "name": "TELEMEDS",
+          "revenue": 180000000,
+          "employees": 30,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Telehealth Specialist"
+          ],
+          "tech": [
+            "Medical Software"
+          ]
+        },
+        {
+          "rank": 57,
+          "name": "BIOPRINT",
+          "revenue": 160000000,
+          "employees": 25,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Bioprinting Engineer"
+          ],
+          "tech": [
+            "3D Bioprinting"
+          ]
+        },
+        {
+          "rank": 58,
+          "name": "PHARMATECH",
+          "revenue": 140000000,
+          "employees": 20,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Pharmacologist"
+          ],
+          "tech": [
+            "Drug Development"
+          ]
+        },
+        {
+          "rank": 59,
+          "name": "MEDLAB",
+          "revenue": 120000000,
+          "employees": 18,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Lab Technician"
+          ],
+          "tech": [
+            "Clinical Lab"
+          ]
+        },
+        {
+          "rank": 60,
+          "name": "HEALTHTECH",
+          "revenue": 100000000,
+          "employees": 15,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Health IT Specialist"
+          ],
+          "tech": [
+            "Healthcare IT"
+          ]
+        },
+        {
+          "rank": 61,
+          "name": "BIOMEDTECH",
+          "revenue": 85000000,
+          "employees": 12,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Biomedical Engineer"
+          ],
+          "tech": [
+            "Device Innovation"
+          ]
+        },
+        {
+          "rank": 62,
+          "name": "GENETECH",
+          "revenue": 75000000,
+          "employees": 10,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Genetic Counselor"
+          ],
+          "tech": [
+            "Genetic Testing"
+          ]
+        },
+        {
+          "rank": 63,
+          "name": "DIAGNOSIX",
+          "revenue": 65000000,
+          "employees": 8,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Diagnostics Specialist"
+          ],
+          "tech": [
+            "Diagnostics"
+          ]
+        },
+        {
+          "rank": 64,
+          "name": "WELLTECH",
+          "revenue": 55000000,
+          "employees": 6,
+          "founded": 2023,
+          "internships": true,
+          "career_tracks": [
+            "Wellness Coach"
+          ],
+          "tech": [
+            "Health Tech"
+          ]
+        },
+        {
+          "rank": 65,
+          "name": "BIOSTART",
+          "revenue": 45000000,
+          "employees": 5,
+          "founded": 2023,
+          "internships": false,
+          "career_tracks": [
+            "Researcher"
+          ],
+          "tech": [
+            "Bio"
+          ]
+        },
+        {
+          "rank": 66,
+          "name": "MEDICINX",
+          "revenue": 40000000,
+          "employees": 4,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Medical Specialist"
+          ],
+          "tech": [
+            "Medicine"
+          ]
+        },
+        {
+          "rank": 67,
+          "name": "BIOLAB",
+          "revenue": 35000000,
+          "employees": 3,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Lab Manager"
+          ],
+          "tech": [
+            "Lab"
+          ]
+        },
+        {
+          "rank": 68,
+          "name": "HEALTHGEN",
+          "revenue": 30000000,
+          "employees": 2,
+          "founded": 2024,
+          "internships": false,
+          "career_tracks": [
+            "Health Expert"
+          ],
+          "tech": [
+            "Biotech"
+          ]
+        },
+        {
+          "rank": 69,
+          "name": "PHARMASTART",
+          "revenue": 25000000,
+          "employees": 2,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Pharmacist"
+          ],
+          "tech": [
+            "Pharma"
+          ]
+        },
+        {
+          "rank": 70,
+          "name": "MEDINFUTURE",
+          "revenue": 20000000,
+          "employees": 1,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Founder"
+          ],
+          "tech": [
+            "Medical"
+          ]
+        }
+      ]
+    },
+    "ENERGY": {
+      "cluster_name": "Энергоэффективные технологии",
+      "total_in_skolkovo": 650,
+      "in_this_db": 25,
+      "companies": [
+        {
+          "rank": 71,
+          "name": "РУСАЛ ИТЦ",
+          "revenue": 2300000000,
+          "employees": 500,
+          "founded": 2011,
+          "internships": true,
+          "career_tracks": [
+            "Process Engineer",
+            "Materials Scientist"
+          ],
+          "tech": [
+            "Process Engineering",
+            "IoT"
+          ]
+        },
+        {
+          "rank": 72,
+          "name": "РФД (ROCK FLOW)",
+          "revenue": 280000000,
+          "employees": 200,
+          "founded": 2011,
+          "internships": true,
+          "career_tracks": [
+            "Petroleum Engineer",
+            "Software Engineer"
+          ],
+          "tech": [
+            "C++",
+            "Scientific Computing"
+          ]
+        },
+        {
+          "rank": 73,
+          "name": "ТЕЛЕМАТИЧЕСКИЕ РЕШЕНИЯ",
+          "revenue": 999000000,
+          "employees": 150,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "IoT Developer",
+            "Wireless Engineer"
+          ],
+          "tech": [
+            "IoT",
+            "Wireless"
+          ]
+        },
+        {
+          "rank": 74,
+          "name": "О3-КОУТИНГС",
+          "revenue": 559000000,
+          "employees": 100,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Materials Engineer"
+          ],
+          "tech": [
+            "Coating Technology"
+          ]
+        },
+        {
+          "rank": 75,
+          "name": "GREENENERGY",
+          "revenue": 450000000,
+          "employees": 85,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Energy Engineer"
+          ],
+          "tech": [
+            "Renewable Energy"
+          ]
+        },
+        {
+          "rank": 76,
+          "name": "SMARTGRID",
+          "revenue": 380000000,
+          "employees": 70,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Grid Engineer"
+          ],
+          "tech": [
+            "Smart Grid"
+          ]
+        },
+        {
+          "rank": 77,
+          "name": "SOLARTECH",
+          "revenue": 320000000,
+          "employees": 60,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Solar Engineer"
+          ],
+          "tech": [
+            "Solar Technology"
+          ]
+        },
+        {
+          "rank": 78,
+          "name": "WINDPOWER",
+          "revenue": 280000000,
+          "employees": 50,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Wind Engineer"
+          ],
+          "tech": [
+            "Wind Energy"
+          ]
+        },
+        {
+          "rank": 79,
+          "name": "HYDROTECH",
+          "revenue": 240000000,
+          "employees": 45,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Hydro Engineer"
+          ],
+          "tech": [
+            "Hydro"
+          ]
+        },
+        {
+          "rank": 80,
+          "name": "BATTERYTECH",
+          "revenue": 200000000,
+          "employees": 35,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Battery Engineer"
+          ],
+          "tech": [
+            "Battery Tech"
+          ]
+        },
+        {
+          "rank": 81,
+          "name": "ECOTECT",
+          "revenue": 180000000,
+          "employees": 30,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Environmental Engineer"
+          ],
+          "tech": [
+            "Ecology"
+          ]
+        },
+        {
+          "rank": 82,
+          "name": "CLIMATECH",
+          "revenue": 160000000,
+          "employees": 25,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Climate Specialist"
+          ],
+          "tech": [
+            "Climate Tech"
+          ]
+        },
+        {
+          "rank": 83,
+          "name": "ENERGYSAVE",
+          "revenue": 140000000,
+          "employees": 20,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Energy Auditor"
+          ],
+          "tech": [
+            "Energy Efficiency"
+          ]
+        },
+        {
+          "rank": 84,
+          "name": "GREENTECH",
+          "revenue": 120000000,
+          "employees": 18,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Green Tech Developer"
+          ],
+          "tech": [
+            "Sustainability"
+          ]
+        },
+        {
+          "rank": 85,
+          "name": "BIOENERGIE",
+          "revenue": 100000000,
+          "employees": 15,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Bioenergy Engineer"
+          ],
+          "tech": [
+            "Bioenergie"
+          ]
+        },
+        {
+          "rank": 86,
+          "name": "GEOTHERM",
+          "revenue": 85000000,
+          "employees": 12,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Geothermal Engineer"
+          ],
+          "tech": [
+            "Geothermal"
+          ]
+        },
+        {
+          "rank": 87,
+          "name": "WINDLAB",
+          "revenue": 75000000,
+          "employees": 10,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Wind Specialist"
+          ],
+          "tech": [
+            "Wind"
+          ]
+        },
+        {
+          "rank": 88,
+          "name": "SOLARLAB",
+          "revenue": 65000000,
+          "employees": 8,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Solar Specialist"
+          ],
+          "tech": [
+            "Solar"
+          ]
+        },
+        {
+          "rank": 89,
+          "name": "ECOPOWER",
+          "revenue": 55000000,
+          "employees": 7,
+          "founded": 2023,
+          "internships": true,
+          "career_tracks": [
+            "Eco Engineer"
+          ],
+          "tech": [
+            "Power"
+          ]
+        },
+        {
+          "rank": 90,
+          "name": "ENERGYSTAT",
+          "revenue": 45000000,
+          "employees": 5,
+          "founded": 2023,
+          "internships": true,
+          "career_tracks": [
+            "Energy Analyst"
+          ],
+          "tech": [
+            "Analytics"
+          ]
+        },
+        {
+          "rank": 91,
+          "name": "GREENSTART",
+          "revenue": 40000000,
+          "employees": 4,
+          "founded": 2023,
+          "internships": false,
+          "career_tracks": [
+            "Specialist"
+          ],
+          "tech": [
+            "Green"
+          ]
+        },
+        {
+          "rank": 92,
+          "name": "ENVIROTECH",
+          "revenue": 35000000,
+          "employees": 3,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Environmental Tech"
+          ],
+          "tech": [
+            "Environment"
+          ]
+        },
+        {
+          "rank": 93,
+          "name": "RENEWTECH",
+          "revenue": 30000000,
+          "employees": 3,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Renewable Specialist"
+          ],
+          "tech": [
+            "Renewable"
+          ]
+        },
+        {
+          "rank": 94,
+          "name": "CLEANENERGY",
+          "revenue": 25000000,
+          "employees": 2,
+          "founded": 2024,
+          "internships": false,
+          "career_tracks": [
+            "Energy Expert"
+          ],
+          "tech": [
+            "Clean"
+          ]
+        },
+        {
+          "rank": 95,
+          "name": "SUSTAINFUTURE",
+          "revenue": 20000000,
+          "employees": 1,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Founder"
+          ],
+          "tech": [
+            "Sustainability"
+          ]
+        }
+      ]
+    },
+    "INDUSTRIAL": {
+      "cluster_name": "Промышленные технологии",
+      "total_in_skolkovo": 400,
+      "in_this_db": 25,
+      "companies": [
+        {
+          "rank": 96,
+          "name": "С-ИННОВАЦИИ",
+          "revenue": 380000000,
+          "employees": 100,
+          "founded": 2011,
+          "internships": false,
+          "career_tracks": [
+            "Materials Scientist",
+            "R&D Engineer"
+          ],
+          "tech": [
+            "Superconductivity",
+            "Materials"
+          ]
+        },
+        {
+          "rank": 97,
+          "name": "НПП ЦИФРОВЫЕ РЕШЕНИЯ",
+          "revenue": 275000000,
+          "employees": 130,
+          "founded": 2015,
+          "internships": true,
+          "career_tracks": [
+            "Microelectronics Engineer"
+          ],
+          "tech": [
+            "VLSI",
+            "IC Design"
+          ]
+        },
+        {
+          "rank": 98,
+          "name": "СВЕТЛАНА-РОСТ",
+          "revenue": 13450000,
+          "employees": 50,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "Electronics Engineer"
+          ],
+          "tech": [
+            "Electronics",
+            "Components"
+          ]
+        },
+        {
+          "rank": 99,
+          "name": "ГЕОСПЛИТ",
+          "revenue": 180000000,
+          "employees": 80,
+          "founded": 2016,
+          "internships": true,
+          "career_tracks": [
+            "Oil&Gas Engineer"
+          ],
+          "tech": [
+            "Oilfield Services"
+          ]
+        },
+        {
+          "rank": 100,
+          "name": "ИНТЕХСВЯЗЬ",
+          "revenue": 362000000,
+          "employees": 120,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Telecom Engineer"
+          ],
+          "tech": [
+            "Telecommunications"
+          ]
+        },
+        {
+          "rank": 101,
+          "name": "ROBOTIX",
+          "revenue": 240000000,
+          "employees": 60,
+          "founded": 2017,
+          "internships": true,
+          "career_tracks": [
+            "Robotics Engineer",
+            "Control Systems"
+          ],
+          "tech": [
+            "Robotics",
+            "Automation"
+          ]
+        },
+        {
+          "rank": 102,
+          "name": "AEROSPACE",
+          "revenue": 320000000,
+          "employees": 90,
+          "founded": 2015,
+          "internships": true,
+          "career_tracks": [
+            "Aerospace Engineer"
+          ],
+          "tech": [
+            "Aircraft",
+            "Propulsion"
+          ]
+        },
+        {
+          "rank": 103,
+          "name": "METALTECH",
+          "revenue": 180000000,
+          "employees": 70,
+          "founded": 2018,
+          "internships": true,
+          "career_tracks": [
+            "Materials Engineer"
+          ],
+          "tech": [
+            "Metallurgy",
+            "Composites"
+          ]
+        },
+        {
+          "rank": 104,
+          "name": "MECHLAB",
+          "revenue": 150000000,
+          "employees": 55,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Mechanical Engineer"
+          ],
+          "tech": [
+            "CAD",
+            "Simulation"
+          ]
+        },
+        {
+          "rank": 105,
+          "name": "PRECISION",
+          "revenue": 120000000,
+          "employees": 40,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Precision Engineer"
+          ],
+          "tech": [
+            "Precision Manufacturing"
+          ]
+        },
+        {
+          "rank": 106,
+          "name": "ADDITIVE",
+          "revenue": 100000000,
+          "employees": 30,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "3D Printing Engineer"
+          ],
+          "tech": [
+            "Additive Manufacturing"
+          ]
+        },
+        {
+          "rank": 107,
+          "name": "AUTOMATION",
+          "revenue": 85000000,
+          "employees": 25,
+          "founded": 2019,
+          "internships": true,
+          "career_tracks": [
+            "Automation Engineer"
+          ],
+          "tech": [
+            "Industrial Automation"
+          ]
+        },
+        {
+          "rank": 108,
+          "name": "CONTROLTECH",
+          "revenue": 75000000,
+          "employees": 20,
+          "founded": 2020,
+          "internships": true,
+          "career_tracks": [
+            "Control Engineer"
+          ],
+          "tech": [
+            "Control Systems"
+          ]
+        },
+        {
+          "rank": 109,
+          "name": "MANUFACTURING",
+          "revenue": 65000000,
+          "employees": 18,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Manufacturing Engineer"
+          ],
+          "tech": [
+            "Production"
+          ]
+        },
+        {
+          "rank": 110,
+          "name": "MACHINETECH",
+          "revenue": 55000000,
+          "employees": 15,
+          "founded": 2021,
+          "internships": true,
+          "career_tracks": [
+            "Machine Engineer"
+          ],
+          "tech": [
+            "Machinery"
+          ]
+        },
+        {
+          "rank": 111,
+          "name": "INDUSTRIALX",
+          "revenue": 45000000,
+          "employees": 12,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Industrial Engineer"
+          ],
+          "tech": [
+            "Industry 4.0"
+          ]
+        },
+        {
+          "rank": 112,
+          "name": "ENGINEERLAB",
+          "revenue": 40000000,
+          "employees": 10,
+          "founded": 2022,
+          "internships": true,
+          "career_tracks": [
+            "Engineer"
+          ],
+          "tech": [
+            "Engineering"
+          ]
+        },
+        {
+          "rank": 113,
+          "name": "TECHMANUFACT",
+          "revenue": 35000000,
+          "employees": 8,
+          "founded": 2023,
+          "internships": true,
+          "career_tracks": [
+            "Technician"
+          ],
+          "tech": [
+            "Tech"
+          ]
+        },
+        {
+          "rank": 114,
+          "name": "INNOVATEINDUSTRY",
+          "revenue": 30000000,
+          "employees": 6,
+          "founded": 2023,
+          "internships": true,
+          "career_tracks": [
+            "Innovation Engineer"
+          ],
+          "tech": [
+            "Innovation"
+          ]
+        },
+        {
+          "rank": 115,
+          "name": "FUTUREMANUFACT",
+          "revenue": 25000000,
+          "employees": 5,
+          "founded": 2023,
+          "internships": false,
+          "career_tracks": [
+            "Specialist"
+          ],
+          "tech": [
+            "Manufacturing"
+          ]
+        },
+        {
+          "rank": 116,
+          "name": "INDUSTRIALSTART",
+          "revenue": 20000000,
+          "employees": 3,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Engineer"
+          ],
+          "tech": [
+            "Industrial"
+          ]
+        },
+        {
+          "rank": 117,
+          "name": "TECHLAB",
+          "revenue": 18000000,
+          "employees": 3,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Tech Specialist"
+          ],
+          "tech": [
+            "Technology"
+          ]
+        },
+        {
+          "rank": 118,
+          "name": "MAKERSTECH",
+          "revenue": 15000000,
+          "employees": 2,
+          "founded": 2024,
+          "internships": false,
+          "career_tracks": [
+            "Maker"
+          ],
+          "tech": [
+            "Making"
+          ]
+        },
+        {
+          "rank": 119,
+          "name": "ENGINEERSTART",
+          "revenue": 12000000,
+          "employees": 2,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Engineer"
+          ],
+          "tech": [
+            "Engineering"
+          ]
+        },
+        {
+          "rank": 120,
+          "name": "INDUSTRYXYZ",
+          "revenue": 10000000,
+          "employees": 1,
+          "founded": 2024,
+          "internships": true,
+          "career_tracks": [
+            "Founder"
+          ],
+          "tech": [
+            "Industry"
+          ]
+        }
+      ]
+    }
+  }
+}

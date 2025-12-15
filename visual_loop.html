@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная Экосистема - Auto Loop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Reusing the main CSS -->
+    <link rel="stylesheet" href="visual_final.css">
+    <style>
+        /* Optional: Indicator that it's auto-playing */
+        .auto-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="universe">
+        <div class="auto-indicator">AUTO LOOP MODE</div>
+
+        <!-- SVG Layer for Trajectories -->
+        <svg class="trajectory-layer"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;">
+            <path id="trajectory-path" d="" fill="none" stroke="rgba(212, 255, 63, 0.6)" stroke-width="3"
+                stroke-dasharray="10 5" style="opacity: 0; transition: opacity 1s;"></path>
+        </svg>
+
+        <!-- Hat Node -->
+        <div class="node hat-node" data-id="hat" style="--x: 50%; --y: 15%; --s: 1.0;">
+            <span>Профориентация</span>
+        </div>
+
+        <!-- BACKGROUND NODES -->
+
+        <!-- 1. SCHOOLS (Grey) -->
+        <div class="node bg-node school-bg" data-id="skolkovo-gym" style="--x: 10%; --y: 10%; --s: 0.8;">
+            <span>Гимназия<br>Сколково</span></div>
+        <div class="node bg-node school-bg" data-id="letovo" style="--x: 20%; --y: 80%; --s: 1.0;"><span>Летово</span>
+        </div>
+        <div class="node bg-node school-bg" data-id="phystech" style="--x: 23%; --y: 85%; --s: 0.9;"><span>Физтех</span>
+        </div>
+        <div class="node bg-node school-bg" data-id="school-57" style="--x: 5%; --y: 40%; --s: 0.9;"><span>57
+                школа</span></div>
+        <div class="node bg-node school-bg" data-id="horoshkola" style="--x: 15%; --y: 65%; --s: 0.8;">
+            <span>Хорошкола</span></div>
+        <div class="node bg-node school-bg" data-id="lyceum" style="--x: 25%; --y: 5%; --s: 0.7;"><span>Лицей</span>
+        </div>
+        <div class="node bg-node school-bg" data-id="gymnasium" style="--x: 8%; --y: 90%; --s: 0.8;">
+            <span>Гимназия</span></div>
+        <div class="node bg-node school-bg" data-id="mesh" style="--x: 30%; --y: 45%; --s: 0.6;"><span>МЭШ</span></div>
+        <div class="node bg-node school-bg" data-id="music-school" style="--x: 12%; --y: 25%; --s: 0.7;"><span>Муз.
+                Школа</span></div>
+
+        <!-- 2. UNIVERSITIES (Teal/Blue) -->
+        <div class="node bg-node university" data-id="mgu" style="--x: 60%; --y: 30%; --s: 1.1;"><span>МГУ</span></div>
+        <div class="node bg-node university" data-id="hse" style="--x: 75%; --y: 60%; --s: 1.4;"><span>ВШЭ</span></div>
+        <div class="node bg-node university" data-id="mipt" style="--x: 55%; --y: 70%; --s: 1.0;"><span>МФТИ</span>
+        </div>
+        <div class="node bg-node university" data-id="skoltech" style="--x: 90%; --y: 10%; --s: 0.9;">
+            <span>Сколтех</span></div>
+        <div class="node bg-node university" data-id="mgimo" style="--x: 40%; --y: 90%; --s: 1.2;"><span>МГИМО</span>
+        </div>
+        <div class="node bg-node university" data-id="bauman" style="--x: 65%; --y: 50%; --s: 1.0;">
+            <span>Бауманка</span></div>
+        <div class="node bg-node university" data-id="itmo" style="--x: 35%; --y: 85%; --s: 0.9;"><span>ИТМО</span>
+        </div>
+        <div class="node bg-node university" data-id="spbu" style="--x: 70%; --y: 40%; --s: 1.0;"><span>СПбГУ</span>
+        </div>
+        <div class="node bg-node university" data-id="nsu" style="--x: 98%; --y: 60%; --s: 0.8;"><span>НГУ</span></div>
+        <div class="node bg-node university" data-id="mephi" style="--x: 60%; --y: 85%; --s: 0.9;"><span>МИФИ</span>
+        </div>
+        <div class="node bg-node university" data-id="gnesinka" style="--x: 48%; --y: 12%; --s: 0.9;">
+            <span>Гнесинка</span></div>
+
+        <!-- 3. EXTRA EDUCATION (Purple) -->
+        <div class="node bg-node extra" data-id="guitar" style="--x: 45%; --y: 35%; --s: 0.7;"><span>Гитара</span></div>
+        <div class="node bg-node extra" data-id="piano" style="--x: 52%; --y: 38%; --s: 0.7;"><span>Пианино</span></div>
+        <div class="node bg-node extra" data-id="robotics" style="--x: 35%; --y: 60%; --s: 0.8;">
+            <span>Робото-<br>техника</span></div>
+        <div class="node bg-node extra" data-id="optics" style="--x: 88%; --y: 35%; --s: 0.6;"><span>Оптика</span></div>
+        <div class="node bg-node extra" data-id="nanotech" style="--x: 92%; --y: 45%; --s: 0.7;"><span>Нанотех</span>
+        </div>
+        <div class="node bg-node extra" data-id="solid-state-phys" style="--x: 85%; --y: 55%; --s: 0.7;"><span>Физ.
+                Тв.<br>Тела</span></div>
+        <div class="node bg-node extra" data-id="adv-math" style="--x: 95%; --y: 25%; --s: 0.6;"><span>Угл. Мат.</span>
+        </div>
+        <div class="node bg-node extra" data-id="modeling" style="--x: 38%; --y: 55%; --s: 0.6;"><span>Моделир.</span>
+        </div>
+        <div class="node bg-node extra" data-id="theater" style="--x: 42%; --y: 28%; --s: 0.7;"><span>Театр</span></div>
+        <div class="node bg-node extra" data-id="dancing" style="--x: 15%; --y: 30%; --s: 0.6;"><span>Танцы</span></div>
+        <div class="node bg-node extra" data-id="swimming" style="--x: 25%; --y: 15%; --s: 0.6;"><span>Плавание</span>
+        </div>
+        <div class="node bg-node extra" data-id="painting" style="--x: 10%; --y: 50%; --s: 0.6;"><span>Рисование</span>
+        </div>
+        <div class="node bg-node extra" data-id="blogging" style="--x: 5%; --y: 20%; --s: 0.6;"><span>Блогинг</span>
+        </div>
+        <div class="node bg-node extra" data-id="vocals" style="--x: 30%; --y: 75%; --s: 0.6;"><span>Вокал</span></div>
+        <div class="node bg-node extra" data-id="chess" style="--x: 45%; --y: 20%; --s: 0.6;"><span>Шахматы</span></div>
+        <div class="node bg-node extra" data-id="astronomy" style="--x: 82%; --y: 15%; --s: 0.6;">
+            <span>Астрономия</span></div>
+        <div class="node bg-node extra" data-id="coding" style="--x: 75%; --y: 75%; --s: 0.7;"><span>Кодинг</span></div>
+        <div class="node bg-node extra" data-id="electronics" style="--x: 68%; --y: 65%; --s: 0.7;">
+            <span>Электроника</span></div>
+        <div class="node bg-node extra" data-id="chem-lab" style="--x: 85%; --y: 85%; --s: 0.6;"><span>Хим. Лаб</span>
+        </div>
+        <div class="node bg-node extra" data-id="history-club" style="--x: 95%; --y: 80%; --s: 0.6;"><span>Ист.
+                Клуб</span></div>
+
+        <!-- 4. SUBJECTS (Orange) -->
+        <div class="node bg-node subject" data-id="math" style="--x: 95%; --y: 30%; --s: 0.8;"><span>Матеша</span></div>
+        <div class="node bg-node subject" data-id="physics" style="--x: 92%; --y: 70%; --s: 0.8;"><span>Физика</span>
+        </div>
+        <div class="node bg-node subject" data-id="chemistry" style="--x: 80%; --y: 40%; --s: 0.7;"><span>Химия</span>
+        </div>
+        <div class="node bg-node subject" data-id="history" style="--x: 88%; --y: 20%; --s: 0.6;"><span>История</span>
+        </div>
+        <div class="node bg-node subject" data-id="biology" style="--x: 97%; --y: 50%; --s: 0.7;"><span>Биология</span>
+        </div>
+        <div class="node bg-node subject" data-id="lit" style="--x: 85%; --y: 60%; --s: 0.6;"><span>Лит-ра</span></div>
+        <div class="node bg-node subject" data-id="geography" style="--x: 75%; --y: 25%; --s: 0.7;">
+            <span>География</span></div>
+        <div class="node bg-node subject" data-id="cs-school" style="--x: 90%; --y: 85%; --s: 0.6;"><span>Информ</span>
+        </div>
+        <div class="node bg-node subject" data-id="social" style="--x: 82%; --y: 5%; --s: 0.6;"><span>Общество</span>
+        </div>
+        <div class="node bg-node subject" data-id="russian" style="--x: 78%; --y: 35%; --s: 0.7;"><span>Русский</span>
+        </div>
+        <div class="node bg-node subject" data-id="phys-ed" style="--x: 40%; --y: 40%; --s: 0.7;"><span>Физ-ра</span>
+        </div>
+
+        <!-- 5. SPECIALTIES (Deep Pink) -->
+        <div class="node bg-node specialty" data-id="driver" style="--x: 5%; --y: 95%; --s: 0.6;"><span>Водитель</span>
+        </div>
+        <div class="node bg-node specialty" data-id="physicist" style="--x: 95%; --y: 5%; --s: 0.8;"><span>Физик</span>
+        </div>
+        <div class="node bg-node specialty" data-id="chemist" style="--x: 10%; --y: 85%; --s: 0.7;"><span>Химик</span>
+        </div>
+        <div class="node bg-node specialty" data-id="coach" style="--x: 35%; --y: 10%; --s: 0.7;"><span>Тренер</span>
+        </div>
+        <div class="node bg-node specialty" data-id="musician" style="--x: 50%; --y: 95%; --s: 0.7;">
+            <span>Музыкант</span></div>
+        <div class="node bg-node specialty" data-id="engineer" style="--x: 85%; --y: 5%; --s: 0.8;"><span>Инженер</span>
+        </div>
+        <div class="node bg-node specialty" data-id="doctor" style="--x: 92%; --y: 92%; --s: 0.8;"><span>Врач</span>
+        </div>
+        <div class="node bg-node specialty" data-id="teacher" style="--x: 15%; --y: 5%; --s: 0.7;"><span>Учитель</span>
+        </div>
+        <div class="node bg-node specialty" data-id="programmer" style="--x: 75%; --y: 95%; --s: 0.8;">
+            <span>Программист</span></div>
+        <div class="node bg-node specialty" data-id="artist" style="--x: 5%; --y: 60%; --s: 0.7;"><span>Художник</span>
+        </div>
+        <div class="node bg-node specialty" data-id="manager" style="--x: 80%; --y: 90%; --s: 0.7;">
+            <span>Менеджер</span></div>
+        <div class="node bg-node specialty" data-id="lawyer" style="--x: 20%; --y: 95%; --s: 0.7;"><span>Юрист</span>
+        </div>
+        <div class="node bg-node specialty" data-id="builder" style="--x: 60%; --y: 5%; --s: 0.7;">
+            <span>Строитель</span></div>
+        <div class="node bg-node specialty" data-id="pilot" style="--x: 45%; --y: 5%; --s: 0.7;"><span>Пилот</span>
+        </div>
+        <div class="node bg-node specialty" data-id="scientist" style="--x: 98%; --y: 40%; --s: 0.8;">
+            <span>Ученый</span></div>
+        <div class="node bg-node specialty" data-id="journalist" style="--x: 8%; --y: 75%; --s: 0.6;">
+            <span>Журналист</span></div>
+        <div class="node bg-node specialty" data-id="designer" style="--x: 22%; --y: 55%; --s: 0.7;">
+            <span>Дизайнер</span></div>
+        <div class="node bg-node specialty" data-id="architect" style="--x: 65%; --y: 10%; --s: 0.7;">
+            <span>Архитектор</span></div>
+        <div class="node bg-node specialty" data-id="analyst" style="--x: 55%; --y: 90%; --s: 0.7;">
+            <span>Аналитик</span></div>
+        <div class="node bg-node specialty" data-id="biologist" style="--x: 90%; --y: 60%; --s: 0.7;">
+            <span>Биолог</span></div>
+
+        <!-- 6. EMPLOYERS (Blue) -->
+        <div class="node bg-node employer" data-id="yandex" style="--x: 80%; --y: 20%; --s: 1.2;"><span>Яндекс</span>
+        </div>
+        <div class="node bg-node employer" data-id="sber" style="--x: 90%; --y: 50%; --s: 1.0;"><span>Сбер</span></div>
+        <div class="node bg-node employer" data-id="vk" style="--x: 70%; --y: 80%; --s: 1.1;"><span>VK</span></div>
+        <div class="node bg-node employer" data-id="tinkoff" style="--x: 60%; --y: 10%; --s: 0.9;"><span>Тинькофф</span>
+        </div>
+        <div class="node bg-node employer" data-id="rosatom" style="--x: 85%; --y: 90%; --s: 1.3;"><span>Росатом</span>
+        </div>
+        <div class="node bg-node employer" data-id="gazprom" style="--x: 50%; --y: 5%; --s: 0.8;"><span>Газпром</span>
+        </div>
+        <div class="node bg-node employer" data-id="ozon" style="--x: 95%; --y: 95%; --s: 0.9;"><span>Ozon</span></div>
+        <div class="node bg-node employer" data-id="mts" style="--x: 65%; --y: 95%; --s: 1.0;"><span>MTS</span></div>
+        <div class="node bg-node employer" data-id="avito" style="--x: 55%; --y: 15%; --s: 0.8;"><span>Avito</span>
+        </div>
+        <div class="node bg-node employer" data-id="x5" style="--x: 75%; --y: 5%; --s: 0.9;"><span>X5</span></div>
+        <div class="node bg-node employer" data-id="s7" style="--x: 45%; --y: 90%; --s: 0.8;"><span>S7</span></div>
+        <div class="node bg-node employer" data-id="kaspersky" style="--x: 88%; --y: 75%; --s: 0.9;">
+            <span>Kaspersky</span></div>
+
+        <!-- Main Actors -->
+
+        <!-- Student -->
+        <div class="node main-node student-node" data-id="student">
+            <span class="label">Ученик</span>
+        </div>
+
+        <!-- Parent -->
+        <div class="node main-node parent-node" data-id="parent">
+            <span class="label">Родители</span>
+        </div>
+
+        <!-- School -->
+        <div class="node main-node school-node" data-id="school">
+            <span class="label">Школа</span>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT FOR AUTOMATION -->
+    <script src="visual_loop.js"></script>
+</body>
+
+</html>

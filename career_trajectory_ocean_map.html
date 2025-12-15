@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта траекторий КП - Океаны возможностей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --tech-color: #FF6B6B;
+            --science-color: #4ECDC4;
+            --economics-color: #FFD93D;
+            --social-color: #74B9FF;
+            --humanities-color: #A29BFE;
+            --creative-color: #FD79A8;
+            --law-color: #6C5CE7;
+            --sports-color: #00B894;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0e27;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Анимированный фон - океан */
+        .ocean-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #0a0e27 0%, #1a237e 100%);
+            z-index: -2;
+        }
+        
+        .ocean-waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff05" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+            animation: waves 20s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes waves {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1440px; }
+        }
+        
+        /* Частицы */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) scale(0); }
+            10% { transform: translateY(90vh) scale(1); }
+            90% { transform: translateY(-10vh) scale(1); }
+        }
+        
+        /* Контейнер */
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        /* Шапка */
+        .header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .logo-text {
+            color: white;
+        }
+        
+        .logo-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        
+        .logo-subtitle {
+            font-size: 13px;
+            opacity: 0.7;
+        }
+        
+        /* Статистика в шапке */
+        .header-stats {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+        
+        /* Основная область */
+        .main-area {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Панель студентов */
+        .students-panel {
+            width: 350px;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            overflow-y: auto;
+            z-index: 10;
+        }
+        
+        .panel-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .student-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .student-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .student-card:hover::before {
+            left: 100%;
+        }
+        
+        .student-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .student-card.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .student-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .student-avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .student-card.active .student-avatar {
+            background: white;
+            color: #667eea;
+        }
+        
+        .student-info {
+            flex: 1;
+        }
+        
+        .student-name {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .student-grade {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+        }
+        
+        .student-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .student-card.active .skill-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Карта траекторий */
+        .trajectory-canvas {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #trajectoryCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Узлы на карте */
+        .map-node {
+            position: absolute;
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+        
+        /* Узел гимназии */
+        .gymnasium-node {
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        .gymnasium-bubble {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(255, 217, 61, 0.3) 0%, rgba(255, 217, 61, 0.1) 50%, transparent 70%);
+            border: 2px solid #FFD93D;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .gymnasium-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .gymnasium-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .gymnasium-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Океан ВУЗов */
+        .universities-ocean {
+            position: absolute;
+            left: 60%;
+            top: 20%;
+            width: 35%;
+            height: 60%;
+        }
+        
+        /* Океан компаний */
+        .companies-ocean {
+            position: absolute;
+            left: 10%;
+            top: 20%;
+            width: 35%;
+            height: 60%;
+        }
+        
+        /* Пузыри для сущностей */
+        .entity-bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .entity-bubble:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            z-index: 10;
+        }
+        
+        .entity-bubble.highlighted {
+            background: rgba(255, 217, 61, 0.2);
+            border: 2px solid #FFD93D;
+            box-shadow: 0 0 30px rgba(255, 217, 61, 0.4);
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 217, 61, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(255, 217, 61, 0.6); }
+        }
+        
+        .entity-content {
+            text-align: center;
+            padding: 10px;
+            color: white;
+        }
+        
+        .entity-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .entity-name {
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+        
+        /* Размеры пузырей по рейтингу */
+        .bubble-size-1 { width: 60px; height: 60px; }
+        .bubble-size-2 { width: 70px; height: 70px; }
+        .bubble-size-3 { width: 80px; height: 80px; }
+        .bubble-size-4 { width: 90px; height: 90px; }
+        .bubble-size-5 { width: 100px; height: 100px; }
+        
+        /* Информационная панель */
+        .info-panel {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            width: 300px;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .info-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        .info-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .info-content {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        
+        /* Легенда */
+        .legend {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+        }
+        
+        .legend-title {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Линии связей */
+        .connection-line {
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 5, 5;
+            animation: dash 20s linear infinite;
+        }
+        
+        .connection-line.active {
+            stroke: #FFD93D;
+            stroke-width: 3;
+            stroke-dasharray: none;
+            filter: drop-shadow(0 0 10px #FFD93D);
+        }
+        
+        @keyframes dash {
+            to { stroke-dashoffset: -100; }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1400px) {
+            .students-panel { width: 300px; }
+            .bubble-size-1 { width: 50px; height: 50px; }
+            .bubble-size-2 { width: 60px; height: 60px; }
+            .bubble-size-3 { width: 70px; height: 70px; }
+            .bubble-size-4 { width: 80px; height: 80px; }
+            .bubble-size-5 { width: 90px; height: 90px; }
+        }
+        
+        /* Анимация загрузки */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="ocean-background"></div>
+    <div class="ocean-waves"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="app-container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">КП</div>
+                    <div class="logo-text">
+                        <div class="logo-title">Карьерный Путь</div>
+                        <div class="logo-subtitle">Гимназия Сколково • Океаны возможностей</div>
+                    </div>
+                </div>
+                
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">297</div>
+                        <div class="stat-label">ВУЗов России</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">120+</div>
+                        <div class="stat-label">Компаний Сколково</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Направлений</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Основная область -->
+        <div class="main-area">
+            <!-- Панель студентов -->
+            <aside class="students-panel">
+                <h2 class="panel-title">
+                    <span>👥</span>
+                    <span>Выберите студента</span>
+                </h2>
+                <div id="studentsList"></div>
+            </aside>
+            
+            <!-- Карта траекторий -->
+            <div class="trajectory-canvas">
+                <svg id="trajectoryCanvas"></svg>
+                
+                <!-- Узел гимназии -->
+                <div class="map-node gymnasium-node">
+                    <div class="gymnasium-bubble">
+                        <div class="gymnasium-content">
+                            <div class="gymnasium-icon">🏫</div>
+                            <div class="gymnasium-title">Гимназия<br>Сколково</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Океан ВУЗов -->
+                <div class="universities-ocean" id="universitiesOcean"></div>
+                
+                <!-- Океан компаний -->
+                <div class="companies-ocean" id="companiesOcean"></div>
+                
+                <!-- Информационная панель -->
+                <div class="info-panel" id="infoPanel">
+                    <div class="info-title" id="infoTitle"></div>
+                    <div class="info-content" id="infoContent"></div>
+                </div>
+                
+                <!-- Легенда -->
+                <div class="legend">
+                    <div class="legend-title">ОКЕАНЫ ВОЗМОЖНОСТЕЙ</div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--tech-color);"></div>
+                        <span>Технические</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--science-color);"></div>
+                        <span>Научные</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--economics-color);"></div>
+                        <span>Экономические</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: rgba(255, 217, 61, 0.3); border: 2px solid #FFD93D;"></div>
+                        <span>Рекомендовано</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Оверлей загрузки -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Загрузка океанов возможностей...</div>
+        </div>
+    </div>
+    
+    <script>
+        // Расширенные данные студентов
+        const students = [
+            {
+                id: 'ivan',
+                name: 'Иван Красавин',
+                grade: '10 класс',
+                location: 'Москва',
+                avatar: 'ИК',
+                interests: ['IT', 'Робототехника', 'AI/ML', 'Программирование'],
+                skills: ['Python', 'Arduino', 'TensorFlow', 'React'],
+                achievements: [
+                    'Победитель олимпиады по программированию',
+                    'Разработал приложение для умного дома',
+                    'Участник хакатона Сколково'
+                ],
+                preferredDirection: 'Техническое',
+                targetSectors: ['IT', 'AI', 'Робототехника']
+            },
+            {
+                id: 'masha',
+                name: 'Маша Иванова',
+                grade: '11 класс',
+                location: 'Москва',
+                avatar: 'МИ',
+                interests: ['Биология', 'Медицина', 'Биотехнологии', 'Исследования'],
+                skills: ['Химия', 'Биология', 'Лабораторные исследования', 'Английский C1'],
+                achievements: [
+                    'Призёр Всероссийской олимпиады по биологии',
+                    'Научный проект по генетике растений',
+                    'Стажировка в Биокад'
+                ],
+                preferredDirection: 'Научное',
+                targetSectors: ['Биотех', 'MedTech', 'Фармацевтика']
+            },
+            {
+                id: 'petya',
+                name: 'Петя Сидоров',
+                grade: '9 класс',
+                location: 'Москва',
+                avatar: 'ПС',
+                interests: ['Экономика', 'Финансы', 'Предпринимательство', 'Стартапы'],
+                skills: ['Excel', 'Финансовое моделирование', 'Презентации', 'Публичные выступления'],
+                achievements: [
+                    'Победитель кейс-чемпионата Junior',
+                    'Создал школьный бизнес-клуб',
+                    'Менторство от резидента Сколково'
+                ],
+                preferredDirection: 'Экономическое',
+                targetSectors: ['FinTech', 'Консалтинг', 'Венчурные инвестиции']
+            }
+        ];
+        
+        // Топ ВУЗов для визуализации (выборка из 297)
+        const topUniversities = [
+            { name: 'Сколтех', direction: 'Техническое', score: 9.5, x: 75, y: 20 },
+            { name: 'МГУ', direction: 'Научное', score: 9.8, x: 50, y: 30 },
+            { name: 'МФТИ', direction: 'Техническое', score: 9.7, x: 25, y: 25 },
+            { name: 'ВШЭ', direction: 'Экономическое', score: 9.6, x: 60, y: 50 },
+            { name: 'МГИМО', direction: 'Социальное', score: 9.4, x: 35, y: 60 },
+            { name: 'Первый МГМУ', direction: 'Научное', score: 9.3, x: 80, y: 40 },
+            { name: 'МГТУ им. Баумана', direction: 'Техническое', score: 9.5, x: 20, y: 45 },
+            { name: 'РАНХиГС', direction: 'Экономическое', score: 9.2, x: 70, y: 70 },
+            { name: 'МИФИ', direction: 'Техническое', score: 9.4, x: 45, y: 75 },
+            { name: 'НИТУ МИСиС', direction: 'Техническое', score: 9.0, x: 30, y: 80 },
+            { name: 'СПбГУ', direction: 'Научное', score: 9.5, x: 85, y: 55 },
+            { name: 'ИТМО', direction: 'Техническое', score: 9.3, x: 15, y: 65 }
+        ];
+        
+        // Топ компаний Сколково для визуализации
+        const topCompanies = [
+            { name: 'СБЕРТЕХ', sector: 'IT', employees: 2000, x: 70, y: 20 },
+            { name: 'Совкомбанк Технологии', sector: 'FinTech', employees: 1500, x: 40, y: 30 },
+            { name: 'Биокад', sector: 'Биотех', employees: 2300, x: 25, y: 50 },
+            { name: 'IBS', sector: 'IT', employees: 8000, x: 60, y: 40 },
+            { name: 'Motorica', sector: 'Робототехника', employees: 150, x: 80, y: 35 },
+            { name: 'Netrika', sector: 'MedTech', employees: 3000, x: 35, y: 70 },
+            { name: 'CoBrain Analytics', sector: 'AI', employees: 50, x: 50, y: 60 },
+            { name: 'MEL Science', sector: 'EdTech', employees: 100, x: 20, y: 80 },
+            { name: 'TraffBraza', sector: 'AdTech', employees: 200, x: 75, y: 65 },
+            { name: 'Genotek', sector: 'Биотех', employees: 80, x: 45, y: 85 }
+        ];
+        
+        let selectedStudent = null;
+        let activeConnections = [];
+        
+        // Инициализация
+        function init() {
+            createParticles();
+            renderStudents();
+            renderUniversitiesOcean();
+            renderCompaniesOcean();
+            
+            // Скрываем загрузку
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 1500);
+        }
+        
+        // Создание частиц для фона
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = Math.random() * 4 + 2 + 'px';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = 15 + Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        // Отрисовка студентов
+        function renderStudents() {
+            const container = document.getElementById('studentsList');
+            
+            students.forEach(student => {
+                const card = document.createElement('div');
+                card.className = 'student-card';
+                card.dataset.studentId = student.id;
+                
+                card.innerHTML = `
+                    <div class="student-header">
+                        <div class="student-avatar">${student.avatar}</div>
+                        <div class="student-info">
+                            <div class="student-name">${student.name}</div>
+                            <div class="student-grade">${student.grade} • ${student.location}</div>
+                        </div>
+                    </div>
+                    <div class="student-skills">
+                        ${student.skills.slice(0, 4).map(skill => 
+                            `<span class="skill-badge">${skill}</span>`
+                        ).join('')}
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => selectStudent(student));
+                container.appendChild(card);
+            });
+        }
+        
+        // Отрисовка океана ВУЗов
+        function renderUniversitiesOcean() {
+            const container = document.getElementById('universitiesOcean');
+            container.innerHTML = '';
+            
+            topUniversities.forEach(uni => {
+                const bubble = createEntityBubble(uni, 'university');
+                bubble.style.left = uni.x + '%';
+                bubble.style.top = uni.y + '%';
+                container.appendChild(bubble);
+            });
+        }
+        
+        // Отрисовка океана компаний
+        function renderCompaniesOcean() {
+            const container = document.getElementById('companiesOcean');
+            container.innerHTML = '';
+            
+            topCompanies.forEach(company => {
+                const bubble = createEntityBubble(company, 'company');
+                bubble.style.left = company.x + '%';
+                bubble.style.top = company.y + '%';
+                container.appendChild(bubble);
+            });
+        }
+        
+        // Создание пузыря для сущности
+        function createEntityBubble(entity, type) {
+            const bubble = document.createElement('div');
+            const sizeClass = getBubbleSizeClass(entity.score || entity.employees);
+            bubble.className = `entity-bubble ${sizeClass}`;
+            bubble.dataset.type = type;
+            bubble.dataset.name = entity.name;
+            
+            const icon = type === 'university' ? '🎓' : '🏢';
+            const color = type === 'university' 
+                ? getDirectionColor(entity.direction)
+                : getSectorColor(entity.sector);
+            
+            bubble.style.background = `radial-gradient(circle, ${color}33 0%, ${color}11 70%)`;
+            bubble.style.borderColor = color + '66';
+            
+            bubble.innerHTML = `
+                <div class="entity-content">
+                    <div class="entity-icon">${icon}</div>
+                    <div class="entity-name">${entity.name}</div>
+                </div>
+            `;
+            
+            bubble.addEventListener('mouseenter', () => showInfo(entity, type));
+            bubble.addEventListener('mouseleave', hideInfo);
+            
+            return bubble;
+        }
+        
+        // Выбор студента
+        function selectStudent(student) {
+            selectedStudent = student;
+            
+            // Обновляем активную карточку
+            document.querySelectorAll('.student-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.querySelector(`[data-student-id="${student.id}"]`).classList.add('active');
+            
+            // Подсвечиваем релевантные ВУЗы и компании
+            highlightRelevantEntities(student);
+            
+            // Рисуем связи
+            drawConnections(student);
+        }
+        
+        // Подсветка релевантных сущностей
+        function highlightRelevantEntities(student) {
+            // Сброс подсветки
+            document.querySelectorAll('.entity-bubble').forEach(bubble => {
+                bubble.classList.remove('highlighted');
+            });
+            
+            // Подсветка ВУЗов
+            document.querySelectorAll('#universitiesOcean .entity-bubble').forEach(bubble => {
+                const uni = topUniversities.find(u => u.name === bubble.dataset.name);
+                if (uni && uni.direction === student.preferredDirection) {
+                    bubble.classList.add('highlighted');
+                }
+            });
+            
+            // Подсветка компаний
+            document.querySelectorAll('#companiesOcean .entity-bubble').forEach(bubble => {
+                const company = topCompanies.find(c => c.name === bubble.dataset.name);
+                if (company && student.targetSectors.includes(company.sector)) {
+                    bubble.classList.add('highlighted');
+                }
+            });
+        }
+        
+        // Рисование связей
+        function drawConnections(student) {
+            const svg = document.getElementById('trajectoryCanvas');
+            svg.innerHTML = '';
+            
+            const gymNode = document.querySelector('.gymnasium-bubble');
+            const gymRect = gymNode.getBoundingClientRect();
+            const svgRect = svg.getBoundingClientRect();
+            
+            // Связи с ВУЗами
+            document.querySelectorAll('#universitiesOcean .entity-bubble.highlighted').forEach(bubble => {
+                drawConnection(svg, gymRect, bubble.getBoundingClientRect(), svgRect, true);
+            });
+            
+            // Связи с компаниями
+            document.querySelectorAll('#companiesOcean .entity-bubble.highlighted').forEach(bubble => {
+                drawConnection(svg, gymRect, bubble.getBoundingClientRect(), svgRect, true);
+            });
+        }
+        
+        // Функция рисования связи
+        function drawConnection(svg, rect1, rect2, svgRect, isActive) {
+            const x1 = rect1.left + rect1.width / 2 - svgRect.left;
+            const y1 = rect1.top + rect1.height / 2 - svgRect.top;
+            const x2 = rect2.left + rect2.width / 2 - svgRect.left;
+            const y2 = rect2.top + rect2.height / 2 - svgRect.top;
+            
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            const midX = (x1 + x2) / 2;
+            const midY = (y1 + y2) / 2;
+            
+            const d = `M ${x1} ${y1} Q ${midX} ${y1} ${midX} ${midY} T ${x2} ${y2}`;
+            path.setAttribute('d', d);
+            path.setAttribute('class', isActive ? 'connection-line active' : 'connection-line');
+            
+            svg.appendChild(path);
+        }
+        
+        // Показать информацию
+        function showInfo(entity, type) {
+            const panel = document.getElementById('infoPanel');
+            const title = document.getElementById('infoTitle');
+            const content = document.getElementById('infoContent');
+            
+            title.textContent = entity.name;
+            
+            if (type === 'university') {
+                content.innerHTML = `
+                    <div>📍 Направление: ${entity.direction}</div>
+                    <div>⭐ Рейтинг: ${entity.score}/10</div>
+                    <div>🎯 Московский регион</div>
+                    <div style="margin-top: 10px; opacity: 0.7; font-size: 12px;">
+                        Входит в топ-10 ВУЗов России по качеству образования
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div>🏢 Сектор: ${entity.sector}</div>
+                    <div>👥 Сотрудников: ${entity.employees}</div>
+                    <div>📍 Резидент Сколково</div>
+                    <div style="margin-top: 10px; opacity: 0.7; font-size: 12px;">
+                        Программы стажировок для студентов
+                    </div>
+                `;
+            }
+            
+            panel.classList.add('visible');
+        }
+        
+        // Скрыть информацию
+        function hideInfo() {
+            document.getElementById('infoPanel').classList.remove('visible');
+        }
+        
+        // Вспомогательные функции
+        function getBubbleSizeClass(value) {
+            if (!value) return 'bubble-size-2';
+            if (value > 9 || value > 5000) return 'bubble-size-5';
+            if (value > 8 || value > 2000) return 'bubble-size-4';
+            if (value > 7 || value > 1000) return 'bubble-size-3';
+            if (value > 5 || value > 500) return 'bubble-size-2';
+            return 'bubble-size-1';
+        }
+        
+        function getDirectionColor(direction) {
+            const colors = {
+                'Техническое': '#FF6B6B',
+                'Научное': '#4ECDC4',
+                'Экономическое': '#FFD93D',
+                'Социальное': '#74B9FF',
+                'Гуманитарное': '#A29BFE',
+                'Творческое': '#FD79A8',
+                'Правовое': '#6C5CE7',
+                'Спортивное': '#00B894'
+            };
+            return colors[direction] || '#95A5A6';
+        }
+        
+        function getSectorColor(sector) {
+            const colors = {
+                'IT': '#FF6B6B',
+                'AI': '#FF6B6B',
+                'Робототехника': '#FF6B6B',
+                'FinTech': '#FFD93D',
+                'Биотех': '#4ECDC4',
+                'MedTech': '#4ECDC4',
+                'EdTech': '#A29BFE',
+                'AdTech': '#FD79A8',
+                'Консалтинг': '#74B9FF'
+            };
+            return colors[sector] || '#95A5A6';
+        }
+        
+        // Запуск приложения
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Перерисовка при изменении размера
+        window.addEventListener('resize', () => {
+            if (selectedStudent) {
+                setTimeout(() => drawConnections(selectedStudent), 100);
+            }
+        });
+    </script>
+</body>
+</html>

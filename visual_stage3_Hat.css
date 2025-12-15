@@ -1,0 +1,90 @@
+/* Import Stage 1 Styles as Base */
+@import 'visual_stage1.css';
+
+/* Hat Node Styles */
+.hat-node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: var(--c-var-3);
+    /* Purple initial */
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    cursor: pointer;
+    z-index: 60;
+
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%) scale(var(--s));
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    box-shadow: 0 0 20px rgba(166, 108, 255, 0.4);
+}
+
+.hat-node:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 30px rgba(166, 108, 255, 0.6);
+}
+
+/* Transformed State (The Hat) */
+.hat-node.transformed {
+    background-color: transparent !important;
+    /* Using Hat on Black Background + Blend Mode */
+    background-image: url('hat_black.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: none;
+    color: transparent;
+    /* Hide text */
+    width: 200px;
+    height: 200px;
+    border-radius: 0;
+
+    /* BLACK MAGIC: Hides the black background of the image */
+    mix-blend-mode: lighten;
+}
+
+/* Worn State (On Student's Head) */
+.hat-node.worn {
+    /* Target position will be set via JS custom properties or calc */
+    /* But broadly, it needs to sit on top of the student */
+    /* Student is at 25%, 50% */
+    left: 25% !important;
+    top: 42% !important;
+    /* Slightly above 50% */
+    transform: translate(-50%, -50%) scale(1.2) rotate(-10deg) !important;
+    z-index: 150;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
+}
+
+/* Trajectory Line */
+#trajectory-path {
+    filter: drop-shadow(0 0 5px rgba(212, 255, 63, 0.5));
+}
+
+.trajectory-active #trajectory-path {
+    opacity: 1 !important;
+    animation: dash 2s linear infinite;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: -30;
+    }
+}
+
+/* Highlight Skolkovo Target */
+.bg-node.target-highlight {
+    background-color: #D4FF3F !important;
+    /* Student Green color for path match */
+    color: #000 !important;
+    box-shadow: 0 0 30px #D4FF3F;
+    transform: translate(-50%, -50%) scale(1.4);
+    z-index: 100;
+    opacity: 1;
+}

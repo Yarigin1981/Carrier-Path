@@ -1,0 +1,619 @@
+/* ========================================
+   CAREER ECOSYSTEM v4 - Ocean Theme
+   Приглушённые морские тона + физика импульса
+   ======================================== */
+
+:root {
+    /* Main Actors */
+    --c-student: #D4FF3F;           /* Кислотно-зелёный - яркий акцент */
+    --c-parent: #5BA3A8;            /* Приглушённый бирюзовый */
+    --c-school-actor: #8A9A9A;      /* Серо-зелёный */
+    
+    /* Type Colors - Приглушённые морские тона */
+    --c-subject: #3D6B73;           /* Тёмный сине-зелёный */
+    --c-extra-edu: #4A6670;         /* Серо-синий */
+    --c-school-type: #5A8A8A;       /* Приглушённый бирюзовый */
+    --c-university: #6B8E8E;        /* Светлый серо-зелёный */
+    --c-specialty: #7AA5A5;         /* Светлый бирюзовый */
+    --c-employer: #8ABABA;          /* Самый светлый */
+    
+    /* Lit state colors (ярче при подсветке) */
+    --c-subject-lit: #4A90D9;
+    --c-extra-edu-lit: #A66CFF;
+    --c-school-type-lit: #00BCD4;
+    --c-university-lit: #FF7043;
+    --c-specialty-lit: #EC407A;
+    --c-employer-lit: #FFD54F;
+    
+    --c-bg: #0a0a0f;
+    --c-star: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--c-bg);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ========== UNIVERSE ========== */
+
+.universe {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at center, #151520 0%, #0a0a0f 100%);
+    overflow: hidden;
+    transition: background 2s ease;
+}
+
+.universe.starry-night {
+    background: radial-gradient(ellipse at 70% 20%, #0d1b2a 0%, #020810 50%, #000005 100%);
+}
+
+/* ========== STARS LAYER ========== */
+
+.stars-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+    z-index: 1;
+}
+
+.universe.starry-night .stars-layer {
+    opacity: 1;
+}
+
+.star {
+    position: absolute;
+    background: var(--c-star);
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ========== BASE NODE ========== */
+
+.node {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%) scale(var(--s, 1));
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+/* ========== MAIN ACTORS ========== */
+
+.main-node {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 100;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Student - Яркий акцент */
+.student-node {
+    left: 25%;
+    top: 50%;
+    background: var(--c-student);
+    color: #000;
+    box-shadow: 0 0 30px rgba(212, 255, 63, 0.3);
+    z-index: 100;
+}
+
+/* Parent - Приглушённый бирюзовый */
+.parent-node {
+    left: 10%;
+    top: 50%;
+    background: var(--c-parent);
+    color: #000;
+    box-shadow: 0 0 20px rgba(91, 163, 168, 0.3);
+    z-index: 90;
+}
+
+/* School - Серый */
+.school-node {
+    left: 10%;
+    top: 70%;
+    background: var(--c-school-actor);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(138, 154, 154, 0.3);
+    z-index: 90;
+}
+
+/* ========== STUDENT JUMPING ========== */
+
+.student-node.jumping {
+    animation: student-jump 0.5s ease-in-out infinite;
+}
+
+@keyframes student-jump {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% { 
+        transform: translate(-50%, -60%) scale(1.08);
+        box-shadow: 0 0 50px rgba(212, 255, 63, 0.5);
+    }
+}
+
+/* ========== STUDENT BEING PUSHED (прыгает вместе с родителем/школой) ========== */
+
+.student-node.being-pushed {
+    animation: jump-together-student 0.5s ease-in-out infinite;
+}
+
+@keyframes jump-together-student {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 30px rgba(212, 255, 63, 0.3);
+    }
+    50% { 
+        transform: translate(-50%, -60%) scale(1.08);
+        box-shadow: 0 0 60px rgba(212, 255, 63, 0.6);
+    }
+}
+
+/* ========== PARENT APPROACH & PUSH ========== */
+
+/* Родитель подлетает к ученику (рядом, но не соприкасаясь) */
+.parent-node.approaching {
+    left: 16% !important;
+    top: 48% !important;
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Родитель прыгает рядом с учеником (вместе, но не касаясь) */
+.parent-node.pushing {
+    left: 16% !important;
+    top: 48% !important;
+    animation: jump-together-parent 0.5s ease-in-out infinite;
+}
+
+@keyframes jump-together-parent {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% { 
+        transform: translate(-50%, -60%) scale(1.08);
+        box-shadow: 0 0 50px rgba(91, 163, 168, 0.5);
+    }
+}
+
+/* ========== SCHOOL APPROACH & PUSH ========== */
+
+/* Школа подлетает к ученику (рядом, но не соприкасаясь) */
+.school-node.approaching {
+    left: 16% !important;
+    top: 58% !important;
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Школа прыгает рядом с учеником */
+.school-node.pushing {
+    left: 16% !important;
+    top: 58% !important;
+    animation: jump-together-school 0.5s ease-in-out infinite;
+}
+
+@keyframes jump-together-school {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% { 
+        transform: translate(-50%, -60%) scale(1.08);
+        box-shadow: 0 0 50px rgba(138, 154, 154, 0.5);
+    }
+}
+
+/* ========== PASSIVE STATE ========== */
+
+.main-node.passive {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.85);
+    filter: saturate(0.5);
+}
+
+/* ========== TRAJECTORY SUPPORT ========== */
+
+.parent-node.trajectory-support {
+    z-index: 95 !important;
+    transform: translate(-50%, -50%) scale(0.85) !important;
+    opacity: 0.9;
+}
+
+.school-node.trajectory-support {
+    z-index: 95 !important;
+    transform: translate(-50%, -50%) scale(0.85) !important;
+    opacity: 0.9;
+}
+
+/* ========== BACKGROUND NODES - ПРИГЛУШЁННЫЕ ========== */
+
+.bg-node {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: 500;
+    opacity: 0.35;
+    z-index: 10;
+    line-height: 1.2;
+    padding: 5px;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bg-node span {
+    word-wrap: break-word;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Type Colors - Приглушённые базовые */
+.bg-node.subject { 
+    background: var(--c-subject); 
+    box-shadow: 0 0 8px rgba(61, 107, 115, 0.3); 
+}
+.bg-node.extra-edu { 
+    background: var(--c-extra-edu); 
+    box-shadow: 0 0 8px rgba(74, 102, 112, 0.3); 
+}
+.bg-node.school-type { 
+    background: var(--c-school-type); 
+    box-shadow: 0 0 8px rgba(90, 138, 138, 0.3); 
+}
+.bg-node.university { 
+    background: var(--c-university); 
+    box-shadow: 0 0 8px rgba(107, 142, 142, 0.3); 
+}
+.bg-node.specialty { 
+    background: var(--c-specialty); 
+    box-shadow: 0 0 8px rgba(122, 165, 165, 0.3); 
+}
+.bg-node.employer { 
+    background: var(--c-employer); 
+    box-shadow: 0 0 8px rgba(138, 186, 186, 0.3); 
+}
+
+/* ========== LIGHTING LEVELS - Подсветка делает ярче ========== */
+
+.bg-node.lit-lev-2 {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(calc(var(--s, 1) * 1.2));
+}
+
+.bg-node.lit-lev-3 {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(calc(var(--s, 1) * 1.5));
+}
+
+/* Level 4 - Яркие цвета */
+.bg-node.lit-lev-4 {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(calc(var(--s, 1) * 2));
+    z-index: 80;
+    font-size: 11px;
+}
+
+.bg-node.lit-lev-4 span {
+    color: #fff;
+}
+
+/* При подсветке цвета становятся яркими */
+.bg-node.subject.lit-lev-4 { 
+    background: var(--c-subject-lit); 
+    box-shadow: 0 0 40px var(--c-subject-lit), 0 0 60px var(--c-subject-lit); 
+}
+.bg-node.extra-edu.lit-lev-4 { 
+    background: var(--c-extra-edu-lit); 
+    box-shadow: 0 0 40px var(--c-extra-edu-lit), 0 0 60px var(--c-extra-edu-lit); 
+}
+.bg-node.school-type.lit-lev-4 { 
+    background: var(--c-school-type-lit); 
+    box-shadow: 0 0 40px var(--c-school-type-lit), 0 0 60px var(--c-school-type-lit); 
+}
+.bg-node.university.lit-lev-4 { 
+    background: var(--c-university-lit); 
+    box-shadow: 0 0 40px var(--c-university-lit), 0 0 60px var(--c-university-lit); 
+}
+.bg-node.specialty.lit-lev-4 { 
+    background: var(--c-specialty-lit); 
+    box-shadow: 0 0 40px var(--c-specialty-lit), 0 0 60px var(--c-specialty-lit); 
+}
+.bg-node.employer.lit-lev-4 { 
+    background: var(--c-employer-lit); 
+    box-shadow: 0 0 40px var(--c-employer-lit), 0 0 60px var(--c-employer-lit); 
+}
+
+/* ========== TRAJECTORY ALIGNMENT ========== */
+
+.bg-node.trajectory-aligned {
+    transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    z-index: 200 !important;
+}
+
+/* ========== CONSTELLATION MODE ========== */
+
+.node.constellation-star {
+    transition: all 2s ease !important;
+    border-radius: 50% !important;
+}
+
+.bg-node.constellation-star {
+    background: #fff !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    padding: 0 !important;
+    width: 12px !important;
+    height: 12px !important;
+    box-shadow: 0 0 15px #fff, 0 0 30px #fff, 0 0 45px rgba(255,255,255,0.5) !important;
+    opacity: 1 !important;
+}
+
+.main-node.constellation-star {
+    background: #fff !important;
+    color: transparent !important;
+    width: 20px !important;
+    height: 20px !important;
+    box-shadow: 0 0 20px #fff, 0 0 40px #fff, 0 0 60px rgba(255,255,255,0.5) !important;
+}
+
+/* Student star flash - вспыхивает через секунду после появления созвездия */
+.student-node.constellation-star.star-flash {
+    animation: student-star-flash 1.5s ease-out forwards;
+}
+
+@keyframes student-star-flash {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 20px #fff, 0 0 40px #fff;
+    }
+    30% {
+        transform: translate(-50%, -50%) scale(2);
+        box-shadow: 0 0 50px #D4FF3F, 0 0 100px #D4FF3F, 0 0 150px rgba(212, 255, 63, 0.8);
+        background: radial-gradient(circle, #fff 0%, #D4FF3F 100%) !important;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 25px #fff, 0 0 50px #fff;
+        background: #fff !important;
+    }
+}
+
+/* Rosatom - Brightest Star */
+.bg-node.constellation-star.brightest-star {
+    width: 25px !important;
+    height: 25px !important;
+    box-shadow: 
+        0 0 30px #FFD54F,
+        0 0 60px #FFD54F,
+        0 0 90px #FFD54F,
+        0 0 120px rgba(255, 213, 79, 0.5) !important;
+    background: radial-gradient(circle, #fff 0%, #FFD54F 100%) !important;
+    animation: brightest-pulse 2s ease-in-out infinite;
+}
+
+@keyframes brightest-pulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 30px #FFD54F, 0 0 60px #FFD54F, 0 0 90px #FFD54F;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.2);
+        box-shadow: 0 0 50px #FFD54F, 0 0 100px #FFD54F, 0 0 150px #FFD54F;
+    }
+}
+
+/* Constellation Lines */
+.constellation-line {
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-width: 1;
+    fill: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+    filter: url(#glow);
+}
+
+.universe.starry-night .constellation-line {
+    opacity: 1;
+}
+
+/* Hide non-trajectory nodes in constellation mode */
+.universe.starry-night .bg-node:not(.trajectory-aligned):not(.constellation-star) {
+    opacity: 0 !important;
+    transform: translate(-50%, -50%) scale(0) !important;
+}
+
+.universe.starry-night .main-node:not(.trajectory-support):not(.constellation-star) {
+    opacity: 0 !important;
+}
+
+/* ========== HAT STYLES ========== */
+
+.hat-node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: var(--c-extra-edu);
+    border-radius: 50%;
+    color: rgba(255,255,255,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    cursor: pointer;
+    z-index: 60;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%) scale(var(--s));
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 15px rgba(74, 102, 112, 0.4);
+}
+
+.hat-node:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 25px rgba(166, 108, 255, 0.5);
+    background-color: var(--c-extra-edu-lit);
+}
+
+.hat-node.transformed {
+    background-color: transparent !important;
+    background-image: url('hat_transparent.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: none;
+    color: transparent;
+    width: 180px;
+    height: 180px;
+    border-radius: 0;
+}
+
+.hat-node.worn {
+    left: 25% !important;
+    top: 44% !important;
+    transform: translate(-50%, -50%) scale(0.8) rotate(-10deg) !important;
+    z-index: 200 !important;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+}
+
+/* Hide hat in constellation mode */
+.universe.starry-night .hat-node {
+    opacity: 0 !important;
+    transform: translate(-50%, -50%) scale(0) !important;
+}
+
+/* ========== TRAJECTORY LINE ========== */
+
+.trajectory-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#trajectory-path {
+    filter: drop-shadow(0 0 8px rgba(212, 255, 63, 0.6));
+}
+
+.trajectory-active #trajectory-path {
+    opacity: 1 !important;
+    animation: dash 2s linear infinite;
+}
+
+@keyframes dash {
+    to { stroke-dashoffset: -30; }
+}
+
+.universe.starry-night #trajectory-path {
+    opacity: 0 !important;
+}
+
+/* ========== CONTROLS ========== */
+
+.debug-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.debug-controls button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.debug-controls button:hover {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ========== LEGEND ========== */
+
+.legend {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 9999;
+    background: rgba(0,0,0,0.6);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    transition: opacity 1s ease;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-right: 8px;
+    opacity: 0.6;
+}
+
+.legend-color.subject { background: var(--c-subject); }
+.legend-color.extra-edu { background: var(--c-extra-edu); }
+.legend-color.school-type { background: var(--c-school-type); }
+.legend-color.university { background: var(--c-university); }
+.legend-color.specialty { background: var(--c-specialty); }
+.legend-color.employer { background: var(--c-employer); }
+
+/* Constellation label */
+.constellation-label {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.8);
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 2s ease;
+    z-index: 9999;
+}
+
+.universe.starry-night .constellation-label {
+    opacity: 1;
+}

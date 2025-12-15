@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Океан работодателей Сколково</title>
+    <style>
+        :root {
+            /* Primitive Color Tokens */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            /* RGB versions for opacity control */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+
+            /* Background color tokens (Light Mode) */
+            --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+            --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+            --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+            --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+            --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+            --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+            --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+            --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+            /* Semantic Color Tokens (Light Mode) */
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+            /* Common style patterns */
+            --focus-ring: 0 0 0 3px var(--color-focus-ring);
+            --focus-outline: 2px solid var(--color-primary);
+            --status-bg-opacity: 0.15;
+            --status-border-opacity: 0.25;
+            --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+            /* RGB versions for opacity control */
+            --color-success-rgb: 33, 128, 141;
+            --color-error-rgb: 192, 21, 47;
+            --color-warning-rgb: 168, 75, 47;
+            --color-info-rgb: 98, 108, 113;
+
+            /* Typography */
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --letter-spacing-tight: -0.01em;
+
+            /* Spacing */
+            --space-0: 0;
+            --space-1: 1px;
+            --space-2: 2px;
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-10: 10px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+            /* Animation */
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+            /* Layout */
+            --container-sm: 640px;
+            --container-md: 768px;
+            --container-lg: 1024px;
+            --container-xl: 1280px;
+
+            /* Application specific colors */
+            --color-skolkovo-blue: #0066CC;
+            --color-skolkovo-green: #00CC66;
+        }
+
+        /* Dark mode colors */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+
+                --color-bg-1: rgba(29, 78, 216, 0.15);
+                --color-bg-2: rgba(180, 83, 9, 0.15);
+                --color-bg-3: rgba(21, 128, 61, 0.15);
+                --color-bg-4: rgba(185, 28, 28, 0.15);
+                --color-bg-5: rgba(107, 33, 168, 0.15);
+                --color-bg-6: rgba(194, 65, 12, 0.15);
+                --color-bg-7: rgba(190, 24, 93, 0.15);
+                --color-bg-8: rgba(8, 145, 178, 0.15);
+
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-primary-active: var(--color-teal-800);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-error: var(--color-red-400);
+                --color-success: var(--color-teal-300);
+                --color-warning: var(--color-orange-400);
+                --color-info: var(--color-gray-300);
+                --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+                --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+                --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+                --color-success-rgb: var(--color-teal-300-rgb);
+                --color-error-rgb: var(--color-red-400-rgb);
+                --color-warning-rgb: var(--color-orange-400-rgb);
+                --color-info-rgb: var(--color-gray-300-rgb);
+            }
+        }
+
+        /* Base styles */
+        html {
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0;
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-tight);
+            color: var(--color-text);
+            letter-spacing: var(--letter-spacing-tight);
+        }
+
+        h1 { font-size: var(--font-size-4xl); }
+        h2 { font-size: var(--font-size-3xl); }
+        h3 { font-size: var(--font-size-2xl); }
+        h4 { font-size: var(--font-size-xl); }
+        h5 { font-size: var(--font-size-lg); }
+        h6 { font-size: var(--font-size-md); }
+
+        p {
+            margin: 0 0 var(--space-16) 0;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--duration-fast) var(--ease-standard);
+        }
+
+        a:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            border: none;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+
+        .btn--primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn--primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn--primary:active {
+            background: var(--color-primary-active);
+        }
+
+        .btn--secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn--secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text);
+        }
+
+        .btn--outline:hover {
+            background: var(--color-secondary);
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            width: 100%;
+            margin-right: auto;
+            margin-left: auto;
+            padding-right: var(--space-16);
+            padding-left: var(--space-16);
+        }
+
+        @media (min-width: 640px) {
+            .container { max-width: var(--container-sm); }
+        }
+        @media (min-width: 768px) {
+            .container { max-width: var(--container-md); }
+        }
+        @media (min-width: 1024px) {
+            .container { max-width: var(--container-lg); }
+        }
+        @media (min-width: 1280px) {
+            .container { max-width: var(--container-xl); }
+        }
+
+        /* Application specific styles */
+        .hero {
+            background: linear-gradient(135deg, var(--color-skolkovo-blue), var(--color-primary));
+            color: var(--color-white);
+            padding: var(--space-32) 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: var(--space-16);
+        }
+
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-white);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            opacity: 0.9;
+            margin-top: var(--space-4);
+        }
+
+        .clusters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-24);
+            margin: var(--space-32) 0;
+        }
+
+        .cluster-card {
+            padding: var(--space-24);
+            position: relative;
+        }
+
+        .cluster-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: var(--space-16);
+        }
+
+        .cluster-it { background: var(--color-bg-1); }
+        .cluster-biomed { background: var(--color-bg-3); }
+        .cluster-energy { background: var(--color-bg-6); }
+        .cluster-industry { background: var(--color-bg-4); }
+
+        .cluster-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+        }
+
+        .cluster-description {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-16);
+            line-height: 1.6;
+        }
+
+        .cluster-count {
+            font-weight: var(--font-weight-medium);
+            color: var(--color-primary);
+            margin-bottom: var(--space-16);
+        }
+
+        .companies-list {
+            display: grid;
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
+        }
+
+        .company-card {
+            padding: var(--space-20);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: var(--space-16);
+            align-items: start;
+            cursor: pointer;
+        }
+        
+        .company-card:active {
+            transform: translateY(0);
+        }
+
+        .company-info h3 {
+            margin-bottom: var(--space-8);
+        }
+
+        .company-description {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+        }
+
+        .company-meta {
+            display: flex;
+            gap: var(--space-16);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-12);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            background: var(--color-skolkovo-green);
+            color: var(--color-white);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-6);
+            margin: var(--space-12) 0;
+        }
+
+        .tech-tag {
+            padding: var(--space-4) var(--space-8);
+            background: var(--color-secondary);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            color: var(--color-text-secondary);
+        }
+
+        .career-tracks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-8);
+            margin: var(--space-16) 0;
+        }
+
+        .career-track {
+            padding: var(--space-6) var(--space-12);
+            background: var(--color-bg-2);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .breadcrumb {
+            padding: var(--space-16) 0;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .breadcrumb a {
+            color: var(--color-primary);
+        }
+
+        .filters {
+            display: flex;
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: var(--space-8) var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            background: var(--color-surface);
+            color: var(--color-text);
+            min-width: 200px;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            font-size: var(--font-size-sm);
+        }
+
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .company-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .clusters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .page {
+            min-height: 100vh;
+            padding-bottom: var(--space-32);
+        }
+
+        .back-button {
+            margin-bottom: var(--space-24);
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Page -->
+    <div id="mainPage" class="page">
+        <div class="hero">
+            <div class="container">
+                <h1>Океан работодателей Сколково</h1>
+                <p>Исследуйте карьерные возможности в инновационном центре</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">120</span>
+                        <div class="stat-label">Компаний в выборке</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">67.9 млрд ₽</span>
+                        <div class="stat-label">Общая выручка</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">12,780+</span>
+                        <div class="stat-label">Сотрудников</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">108</span>
+                        <div class="stat-label">Со стажировками</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="clusters-grid">
+                <div class="card cluster-card" onclick="showCluster('IT')">
+                    <div class="cluster-icon cluster-it">💻</div>
+                    <div class="cluster-title">Информационные технологии</div>
+                    <div class="cluster-description">Разработка ПО, облачные технологии, AI/ML, кибербезопасность, BigData</div>
+                    <div class="cluster-count">45 компаний в выборке</div>
+                    <button class="btn btn--primary">Исследовать</button>
+                </div>
+
+                <div class="card cluster-card" onclick="showCluster('BIOTECH')">
+                    <div class="cluster-icon cluster-biomed">🧬</div>
+                    <div class="cluster-title">Биомедицинские технологии</div>
+                    <div class="cluster-description">Медтехнологии, фармацевтика, биотехнологии, телемедицина</div>
+                    <div class="cluster-count">25 компаний</div>
+                    <button class="btn btn--primary">Исследовать кластер</button>
+                </div>
+
+                <div class="card cluster-card" onclick="showCluster('ENERGY')">
+                    <div class="cluster-icon cluster-energy">⚡</div>
+                    <div class="cluster-title">Энергоэффективные технологии</div>
+                    <div class="cluster-description">Энергетика, нефтегаз, экология, умные города, возобновляемая энергия</div>
+                    <div class="cluster-count">25 компаний</div>
+                    <button class="btn btn--primary">Исследовать кластер</button>
+                </div>
+
+                <div class="card cluster-card" onclick="showCluster('INDUSTRIAL')">
+                    <div class="cluster-icon cluster-industry">🏭</div>
+                    <div class="cluster-title">Промышленные технологии</div>
+                    <div class="cluster-description">Машиностроение, аэрокосмос, атомная энергетика, робототехника</div>
+                    <div class="cluster-count">25 компаний</div>
+                    <button class="btn btn--primary">Исследовать кластер</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cluster Page -->
+    <div id="clusterPage" class="page hidden">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="showMain()">Главная</a> / <span id="clusterBreadcrumb"></span>
+            </div>
+            
+            <button class="btn btn--outline back-button" onclick="showMain()">← Назад на главную</button>
+            
+            <div id="clusterHeader">
+                <h1 id="clusterTitle"></h1>
+                <p id="clusterDescription"></p>
+                <div class="cluster-count" id="clusterCount"></div>
+            </div>
+
+            <div>
+                <h3>Карьерные треки</h3>
+                <div class="career-tracks" id="careerTracks"></div>
+            </div>
+
+            <div class="filters">
+                <input type="text" placeholder="Поиск по названию компании..." class="search-input" id="searchInput" oninput="filterCompanies()">
+                <label class="filter-checkbox">
+                    <input type="checkbox" id="internshipFilter" onchange="filterCompanies()">
+                    Только со стажировками
+                </label>
+            </div>
+
+            <div class="companies-list" id="companiesList"></div>
+        </div>
+    </div>
+
+    <!-- Company Page -->
+    <div id="companyPage" class="page hidden">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#" onclick="showMain()">Главная</a> / 
+                <a href="#" onclick="showCurrentCluster()" id="companyClusterBreadcrumb"></a> / 
+                <span id="companyBreadcrumb"></span>
+            </div>
+            
+            <button class="btn btn--outline back-button" onclick="showCurrentCluster()">← Назад к кластеру</button>
+            
+            <div class="card" style="padding: var(--space-24); margin-bottom: var(--space-24);">
+                <h1 id="companyName"></h1>
+                <p id="companyDescription" style="color: var(--color-text-secondary); margin: var(--space-16) 0;"></p>
+                
+                <div class="company-meta" id="companyMeta"></div>
+                
+                <div id="companyInternshipBadge"></div>
+            </div>
+
+            <div class="card" style="padding: var(--space-24); margin-bottom: var(--space-24);">
+                <h2>Карьерные возможности</h2>
+                <p style="color: var(--color-text-secondary); margin: var(--space-12) 0;">В этой компании вы можете развиваться в следующих направлениях:</p>
+                
+                <div style="margin: var(--space-20) 0;">
+                    <h4 style="margin-bottom: var(--space-8);">Карьерные треки</h4>
+                    <div class="career-tracks" id="companyRoles"></div>
+                </div>
+                
+                <div style="margin: var(--space-20) 0;">
+                    <h4 style="margin-bottom: var(--space-8);">Технологии и инструменты</h4>
+                    <div class="tech-tags" id="companyTechnologies"></div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: var(--space-24);">
+                <h2 style="margin-bottom: var(--space-16);">Действия</h2>
+                <div id="companyContacts"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real data from 120 Skolkovo companies
+        const appData = {
+            metadata: {
+                total_companies: 120,
+                total_revenue: 67939050000,
+                total_employees: 12780,
+                companies_with_internships: 108,
+                last_updated: "2025-11-06"
+            },
+            clusters: {
+                "IT": {
+                    name: "Информационные технологии",
+                    description: "Разработка ПО, облачные технологии, AI/ML, кибербезопасность, BigData",
+                    total_in_skolkovo: 2000,
+                    companies_count: 45,
+                    color: "#0066CC",
+                    icon: "💻",
+                    companies: [
+                        { rank: 1, name: "СБЕРТЕХ", revenue: 9000000000, employees: 2000, founded: 2012, internships: true, career_tracks: ["Backend разработчик", "Data Engineer", "DevOps", "Product Manager"], technologies: ["Java", "Python", "Go", "Kubernetes"] },
+                        { rank: 2, name: "СОВКОМБАНК ТЕХНОЛОГИИ", revenue: 7500000000, employees: 1500, founded: 2021, internships: true, career_tracks: ["ML Engineer", "Data Scientist", "AI Researcher"], technologies: ["Python", "TensorFlow", "PyTorch"] },
+                        { rank: 3, name: "ТИНЬКОФФ ЦР", revenue: 6500000000, employees: 1000, founded: 2017, internships: true, career_tracks: ["Software Engineer", "Data Engineer", "SRE"], technologies: ["Go", "Python", "Scala", "Kafka"] },
+                        { rank: 4, name: "РДП.РУ", revenue: 7300000000, employees: 500, founded: 2016, internships: true, career_tracks: ["Embedded Developer", "Network Engineer"], technologies: ["C/C++", "Embedded", "FPGA"] },
+                        { rank: 5, name: "ЛАБОРАТОРИЯ КАСПЕРСКОГО", revenue: 3200000000, employees: 600, founded: 2015, internships: true, career_tracks: ["Security Researcher", "Developer", "Analyst"], technologies: ["C/C++", "Python", "Reverse Engineering"] },
+                        { rank: 6, name: "ЯНДЕКС ТИ", revenue: 5200000000, employees: 850, founded: 2010, internships: true, career_tracks: ["Search Engineer", "ML Specialist", "Backend Dev"], technologies: ["C++", "Python", "ML/AI"] },
+                        { rank: 7, name: "НЕТОЛОГИЯ-ГРУПП", revenue: 2500000000, employees: 800, founded: 2018, internships: true, career_tracks: ["Full-stack Dev", "Data Analyst", "Product Manager"], technologies: ["Python", "Django", "React"] }
+                    ]
+                },
+                "BIOTECH": {
+                    name: "Биомедицинские технологии",
+                    description: "Фармацевтика, медтехнологии, телемедицина, биотехнология",
+                    total_in_skolkovo: 800,
+                    companies_count: 25,
+                    color: "#10B981",
+                    icon: "🧬",
+                    companies: [
+                        { rank: 46, name: "ДОКДОК", revenue: 671600000, employees: 200, founded: 2015, internships: true, career_tracks: ["Backend Developer", "Data Analyst", "Mobile Dev"], technologies: ["Backend API", "Mobile", "ML"] },
+                        { rank: 47, name: "ЭЙДОС-МЕДИЦИНА", revenue: 450000000, employees: 100, founded: 2012, internships: true, career_tracks: ["Medical Engineer", "3D Designer", "QA"], technologies: ["3D моделирование", "Симуляция"] },
+                        { rank: 48, name: "НИИ ХИМРАР", revenue: 620000000, employees: 300, founded: 2013, internships: true, career_tracks: ["Research Scientist", "Formulation Expert"], technologies: ["Chemistry", "Lab Tech"] }
+                    ]
+                },
+                "ENERGY": {
+                    name: "Энергоэффективные технологии",
+                    description: "Альтернативная энергетика, IoT, умные города, экология",
+                    total_in_skolkovo: 650,
+                    companies_count: 25,
+                    color: "#F59E0B",
+                    icon: "⚡",
+                    companies: [
+                        { rank: 71, name: "РУСАЛ ИТЦ", revenue: 2300000000, employees: 500, founded: 2011, internships: true, career_tracks: ["Process Engineer", "Materials Scientist"], technologies: ["Process Engineering", "IoT"] },
+                        { rank: 72, name: "РФД (ROCK FLOW)", revenue: 280000000, employees: 200, founded: 2011, internships: true, career_tracks: ["Petroleum Engineer", "Software Engineer"], technologies: ["C++", "Scientific Computing"] }
+                    ]
+                },
+                "INDUSTRIAL": {
+                    name: "Промышленные технологии",
+                    description: "Аэрокосмос, машиностроение, робототехника, авиатика",
+                    total_in_skolkovo: 400,
+                    companies_count: 25,
+                    color: "#EF4444",
+                    icon: "🏭",
+                    companies: [
+                        { rank: 96, name: "С-ИННОВАЦИИ", revenue: 380000000, employees: 100, founded: 2011, internships: false, career_tracks: ["Materials Scientist", "R&D Engineer"], technologies: ["Superconductivity", "Materials"] },
+                        { rank: 97, name: "НПП ЦИФРОВЫЕ РЕШЕНИЯ", revenue: 275000000, employees: 130, founded: 2015, internships: true, career_tracks: ["Microelectronics Engineer"], technologies: ["VLSI", "IC Design"] }
+                    ]
+                }
+            }
+        };
+
+        let currentCluster = null;
+        let currentCompany = null;
+        let filteredCompanies = [];
+        let bookmarkedCompanies = [];
+        let viewHistory = [];
+
+        function showMain() {
+            document.getElementById('mainPage').classList.remove('hidden');
+            document.getElementById('clusterPage').classList.add('hidden');
+            document.getElementById('companyPage').classList.add('hidden');
+            currentCluster = null;
+            currentCompany = null;
+        }
+
+        function showCluster(clusterKey) {
+            currentCluster = clusterKey;
+            const cluster = appData.clusters[clusterKey];
+            
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('clusterPage').classList.remove('hidden');
+            document.getElementById('companyPage').classList.add('hidden');
+            
+            // Calculate statistics
+            const totalRevenue = cluster.companies.reduce((sum, c) => sum + c.revenue, 0);
+            const totalEmployees = cluster.companies.reduce((sum, c) => sum + c.employees, 0);
+            const withInternships = cluster.companies.filter(c => c.internships).length;
+            
+            // Update cluster info
+            document.getElementById('clusterTitle').textContent = cluster.name;
+            document.getElementById('clusterDescription').textContent = cluster.description;
+            document.getElementById('clusterCount').innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-16); margin: var(--space-16) 0;">
+                    <div><strong>${cluster.companies.length}</strong> компаний в выборке</div>
+                    <div><strong>${(totalRevenue / 1000000000).toFixed(1)}</strong> млрд ₽ выручка</div>
+                    <div><strong>${totalEmployees.toLocaleString()}</strong> сотрудников</div>
+                    <div><strong>${withInternships}</strong> со стажировками</div>
+                </div>
+            `;
+            document.getElementById('clusterBreadcrumb').textContent = cluster.name;
+            
+            // Get all unique career tracks from companies
+            const allTracks = new Set();
+            cluster.companies.forEach(company => {
+                company.career_tracks.forEach(track => allTracks.add(track));
+            });
+            
+            // Update career tracks
+            const tracksContainer = document.getElementById('careerTracks');
+            tracksContainer.innerHTML = '';
+            Array.from(allTracks).slice(0, 12).forEach(track => {
+                const trackElement = document.createElement('div');
+                trackElement.className = 'career-track';
+                trackElement.textContent = track;
+                tracksContainer.appendChild(trackElement);
+            });
+            
+            // Clear filters and show all companies
+            document.getElementById('searchInput').value = '';
+            document.getElementById('internshipFilter').checked = false;
+            filterCompanies();
+        }
+
+        function showCurrentCluster() {
+            if (currentCluster) {
+                showCluster(currentCluster);
+            }
+        }
+
+        function filterCompanies() {
+            if (!currentCluster) return;
+            
+            const cluster = appData.clusters[currentCluster];
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const showOnlyInternships = document.getElementById('internshipFilter').checked;
+            
+            filteredCompanies = cluster.companies.filter(company => {
+                const matchesSearch = company.name.toLowerCase().includes(searchTerm) || 
+                                    company.description.toLowerCase().includes(searchTerm);
+                const matchesInternship = !showOnlyInternships || company.internships;
+                
+                return matchesSearch && matchesInternship;
+            });
+            
+            displayCompanies();
+        }
+
+        function displayCompanies() {
+            const container = document.getElementById('companiesList');
+            container.innerHTML = '';
+            
+            if (filteredCompanies.length === 0) {
+                container.innerHTML = '<p style="color: var(--color-text-secondary); text-align: center; padding: var(--space-32);">Не найдено компаний по заданным критериям</p>';
+                return;
+            }
+            
+            filteredCompanies.forEach(company => {
+                const companyCard = document.createElement('div');
+                companyCard.className = 'card company-card';
+                companyCard.onclick = () => showCompany(company);
+                
+                const revenueFormatted = (company.revenue / 1000000).toFixed(0);
+                const techTags = company.technologies.slice(0, 3).map(tech => 
+                    `<span class="tech-tag">${tech}</span>`
+                ).join('');
+                
+                companyCard.innerHTML = `
+                    <div class="company-info">
+                        <h3>${company.name}</h3>
+                        <div class="company-meta">
+                            <span>👥 ${company.employees.toLocaleString()} сотр.</span>
+                            <span>💰 ${revenueFormatted} млн ₽</span>
+                            <span>📅 ${company.founded}</span>
+                        </div>
+                        ${company.internships ? '<div class="badge" style="margin-top: var(--space-8);">🎓 Стажировки</div>' : ''}
+                        <div class="tech-tags" style="margin-top: var(--space-12);">
+                            ${techTags}
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn--primary">Подробнее</button>
+                    </div>
+                `;
+                
+                container.appendChild(companyCard);
+            });
+        }
+
+        function showCompany(company) {
+            currentCompany = company;
+            
+            // Add to view history
+            if (!viewHistory.find(c => c.name === company.name)) {
+                viewHistory.unshift(company);
+                if (viewHistory.length > 5) viewHistory.pop();
+            }
+            
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('clusterPage').classList.add('hidden');
+            document.getElementById('companyPage').classList.remove('hidden');
+            
+            // Update company info
+            document.getElementById('companyName').textContent = company.name;
+            document.getElementById('companyBreadcrumb').textContent = company.name;
+            document.getElementById('companyClusterBreadcrumb').textContent = appData.clusters[currentCluster].name;
+            
+            const revenueFormatted = (company.revenue / 1000000000).toFixed(2);
+            
+            // Update company meta
+            const metaContainer = document.getElementById('companyMeta');
+            metaContainer.innerHTML = `
+                <span>👥 ${company.employees.toLocaleString()} сотрудников</span>
+                <span>💰 ${revenueFormatted} млрд ₽ выручка</span>
+                <span>📅 Основана в ${company.founded}</span>
+            `;
+            
+            // Update internship badge
+            const badgeContainer = document.getElementById('companyInternshipBadge');
+            if (company.internships) {
+                badgeContainer.innerHTML = '<div class="badge">✅ Стажировки &amp; Junior позиции доступны</div>';
+            } else {
+                badgeContainer.innerHTML = '<p style="color: var(--color-text-secondary);">Информация о стажировках уточняйте на сайте компании</p>';
+            }
+            
+            // Update technologies
+            const techContainer = document.getElementById('companyTechnologies');
+            techContainer.innerHTML = '';
+            company.technologies.forEach(tech => {
+                const techTag = document.createElement('div');
+                techTag.className = 'tech-tag';
+                techTag.textContent = tech;
+                techContainer.appendChild(techTag);
+            });
+            
+            // Update career tracks
+            const rolesContainer = document.getElementById('companyRoles');
+            rolesContainer.innerHTML = '';
+            company.career_tracks.forEach(track => {
+                const trackTag = document.createElement('div');
+                trackTag.className = 'career-track';
+                trackTag.textContent = track;
+                rolesContainer.appendChild(trackTag);
+            });
+            
+            // Update contacts
+            const isBookmarked = bookmarkedCompanies.find(c => c.name === company.name);
+            const bookmarkBtn = isBookmarked 
+                ? `<button class="btn btn--secondary" onclick="removeBookmark('${company.name}')">★ В закладках</button>`
+                : `<button class="btn btn--outline" onclick="addBookmark()">☆ Добавить в закладки</button>`;
+            
+            const contactsContainer = document.getElementById('companyContacts');
+            contactsContainer.innerHTML = `
+                <p style="margin-bottom: var(--space-16);">Для получения актуальной информации о вакансиях и стажировках свяжитесь напрямую с компанией.</p>
+                <div style="display: flex; gap: var(--space-12); flex-wrap: wrap;">
+                    ${bookmarkBtn}
+                    <button class="btn btn--primary" onclick="copyCompanyLink()">🔗 Поделиться</button>
+                </div>
+            `;
+        }
+        
+        function addBookmark() {
+            if (currentCompany && !bookmarkedCompanies.find(c => c.name === currentCompany.name)) {
+                bookmarkedCompanies.push(currentCompany);
+                showCompany(currentCompany);
+                alert('Компания добавлена в закладки!');
+            }
+        }
+        
+        function removeBookmark(companyName) {
+            bookmarkedCompanies = bookmarkedCompanies.filter(c => c.name !== companyName);
+            showCompany(currentCompany);
+        }
+        
+        function copyCompanyLink() {
+            const text = `Посмотри компанию ${currentCompany.name} в Океане работодателей Сколково!`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Ссылка скопирована!');
+                });
+            } else {
+                alert(text);
+            }
+        }
+
+        // Initialize the app
+        showMain();
+    </script>
+</body>
+</html>

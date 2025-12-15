@@ -1,0 +1,520 @@
+{
+  "metadata": {
+    "total_residents": 5000,
+    "updated_date": "2025-11-06",
+    "source": "Фонд Сколково",
+    "description": "Реестр резидентов инновационного центра Сколково по кластерам"
+  },
+  "clusters": {
+    "IT": {
+      "name": "Информационные технологии",
+      "description": "Разработка ПО, ИИ, big data, кибербезопасность, VR/AR",
+      "count": 2000,
+      "companies": [
+        {
+          "name": "СБЕРТЕХ",
+          "description": "Разработка и внедрение ПО для Группы Сбербанк",
+          "revenue_2024": "9 млрд руб",
+          "employees": 2000,
+          "year_joined": 2012,
+          "website": "sbertech.ru",
+          "specialization": "SaaS платформы финансовых сервисов"
+        },
+        {
+          "name": "ТИНЬКОФФ ЦЕНТР РАЗРАБОТКИ",
+          "description": "Облачные технологии, big data, кибербезопасность",
+          "revenue_2024": "ТОП-10 резидентов",
+          "employees": 1000,
+          "year_joined": 2017,
+          "website": "tinkoff.ru",
+          "specialization": "Облачные технологии, корпоративные инфосистемы"
+        },
+        {
+          "name": "ДИАСОФТ СИСТЕМЫ",
+          "description": "Цифровая мультиэкспериенс платформа",
+          "revenue_2024": "н/д",
+          "employees": 500,
+          "year_joined": 2020,
+          "website": "diasoft.ru",
+          "specialization": "Омниканальные бизнес-процессы"
+        },
+        {
+          "name": "АКУМАТИКА",
+          "description": "Облачная система управления ERP",
+          "revenue_2024": "н/д",
+          "employees": 300,
+          "year_joined": 2015,
+          "website": "acumatica.ru",
+          "specialization": "Облачные ERP решения"
+        },
+        {
+          "name": "НЕТОЛОГИЯ-ГРУПП",
+          "description": "Платформа дистанционного образования",
+          "revenue_2024": "прогноз 2.5 млрд руб к 2025",
+          "employees": 800,
+          "year_joined": 2018,
+          "website": "netology.ru",
+          "specialization": "EdTech, машинное обучение"
+        },
+        {
+          "name": "ENTERA",
+          "description": "Сервис автозагрузки документов в 1С",
+          "revenue_2024": "н/д",
+          "employees": 50,
+          "year_joined": 2022,
+          "website": "entera.ru",
+          "specialization": "AI для распознавания документов"
+        },
+        {
+          "name": "FIS",
+          "description": "No-code платформы и BPM-системы",
+          "revenue_2024": "н/д",
+          "employees": 200,
+          "year_joined": 2015,
+          "website": "fis.ru",
+          "specialization": "Финансовые информационные системы"
+        },
+        {
+          "name": "СВЕТОФОР ГРУПП",
+          "description": "Высокотехнологичное обучение водителей",
+          "revenue_2024": "рентабельность 33%",
+          "employees": 150,
+          "year_joined": 2019,
+          "website": "svetofor-group.ru",
+          "specialization": "EdTech для автошкол"
+        },
+        {
+          "name": "СОВКОМБАНК ТЕХНОЛОГИИ",
+          "description": "ПО на основе ИИ",
+          "revenue_2024": "7.5 млрд руб",
+          "employees": 1500,
+          "year_joined": 2021,
+          "website": "sovcombank.ru",
+          "specialization": "AI, машинное обучение"
+        },
+        {
+          "name": "РДП.РУ",
+          "description": "Телекоммуникационное оборудование",
+          "revenue_2024": "7.3 млрд руб",
+          "employees": 500,
+          "year_joined": 2016,
+          "website": "rdp.ru",
+          "specialization": "Телеком оборудование"
+        }
+      ]
+    },
+    "Биомед": {
+      "name": "Биомедицинские технологии",
+      "description": "Медтехнологии, фармацевтика, биотехнологии",
+      "count": 800,
+      "companies": [
+        {
+          "name": "ЭЙДОС-МЕДИЦИНА",
+          "description": "Медицинские симуляторы для обучения врачей",
+          "revenue_2024": "н/д",
+          "employees": 100,
+          "year_joined": 2012,
+          "website": "eidos-medicine.ru",
+          "specialization": "Медицинские тренажеры"
+        },
+        {
+          "name": "ДОКДОК",
+          "description": "Система записи к врачам и онлайн-консультации",
+          "revenue_2024": "671.6 млн руб (2021)",
+          "employees": 200,
+          "year_joined": 2015,
+          "website": "docdoc.ru",
+          "specialization": "Телемедицина"
+        },
+        {
+          "name": "БИОАМИД",
+          "description": "Биохимические препараты",
+          "revenue_2024": "502 млн руб (2019)",
+          "employees": 150,
+          "year_joined": 2014,
+          "website": "bioamid.ru",
+          "specialization": "Биохимия, агротехнологии"
+        },
+        {
+          "name": "КВАЗАР",
+          "description": "Электронная система медосмотров",
+          "revenue_2024": "447.33 млн руб (2020)",
+          "employees": 100,
+          "year_joined": 2016,
+          "website": "quasar.ru",
+          "specialization": "Медицинская автоматизация"
+        },
+        {
+          "name": "НИИ ХИМРАР",
+          "description": "Разработка лекарственных средств",
+          "revenue_2024": "н/д",
+          "employees": 300,
+          "year_joined": 2013,
+          "website": "chimrar.ru",
+          "specialization": "Фармацевтика, биотехнологии"
+        }
+      ]
+    },
+    "Энерготех": {
+      "name": "Энергоэффективные технологии",
+      "description": "Энергетика, нефтегаз, экология, умные города",
+      "count": 650,
+      "companies": [
+        {
+          "name": "РУСАЛ ИТЦ",
+          "description": "Технологии производства алюминия с инертными электродами",
+          "revenue_2024": "2.3 млрд руб (2021)",
+          "employees": 500,
+          "year_joined": 2011,
+          "website": "rusal.ru",
+          "specialization": "Металлургические технологии"
+        },
+        {
+          "name": "РФД (Rock Flow Dynamics)",
+          "description": "ПО для моделирования месторождений",
+          "revenue_2024": "капитализация $100 млн",
+          "employees": 200,
+          "year_joined": 2011,
+          "website": "rfdyn.ru",
+          "specialization": "Нефтегазовые технологии"
+        },
+        {
+          "name": "ТЕЛЕМАТИЧЕСКИЕ РЕШЕНИЯ",
+          "description": "Беспроводные модули для IoT",
+          "revenue_2024": "999.2 млн руб (2020)",
+          "employees": 150,
+          "year_joined": 2017,
+          "website": "telematics.ru",
+          "specialization": "IoT, телематика"
+        },
+        {
+          "name": "О3-КОУТИНГС",
+          "description": "Материалы антикоррозионной защиты",
+          "revenue_2024": "559.87 млн руб (2020)",
+          "employees": 100,
+          "year_joined": 2019,
+          "website": "o3-coatings.ru",
+          "specialization": "Защитные покрытия"
+        }
+      ]
+    },
+    "Промтех": {
+      "name": "Промышленные технологии",
+      "description": "Машиностроение, аэрокосмос, атомная энергетика",
+      "count": 400,
+      "companies": [
+        {
+          "name": "С-ИННОВАЦИИ",
+          "description": "Сверхпроводники для энергетики и транспорта",
+          "revenue_2024": "сегмент рынка $1 млрд",
+          "employees": 100,
+          "year_joined": 2011,
+          "website": "s-innovations.ru",
+          "specialization": "Сверхпроводящие технологии"
+        },
+        {
+          "name": "НПП ЦИФРОВЫЕ РЕШЕНИЯ",
+          "description": "Проектирование СБИС и радиоэлектроника",
+          "revenue_2024": "275.26 млн руб (2020)",
+          "employees": 130,
+          "year_joined": 2015,
+          "website": "digital-solutions.ru",
+          "specialization": "Микроэлектроника"
+        },
+        {
+          "name": "СВЕТЛАНА-РОСТ",
+          "description": "СВЧ и оптоэлектронная компонентная база",
+          "revenue_2024": "13.45 млн руб (2020)",
+          "employees": 50,
+          "year_joined": 2017,
+          "website": "svetlana-rost.ru",
+          "specialization": "Электронные компоненты"
+        },
+        {
+          "name": "ГЕОСПЛИТ",
+          "description": "Технологии маркерного мониторинга нефтегаз",
+          "revenue_2024": "контракт с CNPC $2 млн",
+          "employees": 80,
+          "year_joined": 2016,
+          "website": "geosplit.ru",
+          "specialization": "Нефтесервисные технологии"
+        },
+        {
+          "name": "ИНТЕХСВЯЗЬ",
+          "description": "Программно-аппаратные телеком комплексы",
+          "revenue_2024": "362.34 млн руб (2020)",
+          "employees": 120,
+          "year_joined": 2018,
+          "website": "intech-com.ru",
+          "specialization": "Телекоммуникационные технологии"
+        }
+      ]
+    }
+  },
+  "companies": [
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "СБЕРТЕХ",
+      "description": "Разработка и внедрение ПО для Группы Сбербанк",
+      "revenue_2024": "9 млрд руб",
+      "employees": 2000,
+      "year_joined": 2012,
+      "website": "sbertech.ru",
+      "specialization": "SaaS платформы финансовых сервисов"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "ТИНЬКОФФ ЦЕНТР РАЗРАБОТКИ",
+      "description": "Облачные технологии, big data, кибербезопасность",
+      "revenue_2024": "ТОП-10 резидентов",
+      "employees": 1000,
+      "year_joined": 2017,
+      "website": "tinkoff.ru",
+      "specialization": "Облачные технологии, корпоративные инфосистемы"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "ДИАСОФТ СИСТЕМЫ",
+      "description": "Цифровая мультиэкспериенс платформа",
+      "revenue_2024": "н/д",
+      "employees": 500,
+      "year_joined": 2020,
+      "website": "diasoft.ru",
+      "specialization": "Омниканальные бизнес-процессы"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "АКУМАТИКА",
+      "description": "Облачная система управления ERP",
+      "revenue_2024": "н/д",
+      "employees": 300,
+      "year_joined": 2015,
+      "website": "acumatica.ru",
+      "specialization": "Облачные ERP решения"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "НЕТОЛОГИЯ-ГРУПП",
+      "description": "Платформа дистанционного образования",
+      "revenue_2024": "прогноз 2.5 млрд руб к 2025",
+      "employees": 800,
+      "year_joined": 2018,
+      "website": "netology.ru",
+      "specialization": "EdTech, машинное обучение"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "ENTERA",
+      "description": "Сервис автозагрузки документов в 1С",
+      "revenue_2024": "н/д",
+      "employees": 50,
+      "year_joined": 2022,
+      "website": "entera.ru",
+      "specialization": "AI для распознавания документов"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "FIS",
+      "description": "No-code платформы и BPM-системы",
+      "revenue_2024": "н/д",
+      "employees": 200,
+      "year_joined": 2015,
+      "website": "fis.ru",
+      "specialization": "Финансовые информационные системы"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "СВЕТОФОР ГРУПП",
+      "description": "Высокотехнологичное обучение водителей",
+      "revenue_2024": "рентабельность 33%",
+      "employees": 150,
+      "year_joined": 2019,
+      "website": "svetofor-group.ru",
+      "specialization": "EdTech для автошкол"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "СОВКОМБАНК ТЕХНОЛОГИИ",
+      "description": "ПО на основе ИИ",
+      "revenue_2024": "7.5 млрд руб",
+      "employees": 1500,
+      "year_joined": 2021,
+      "website": "sovcombank.ru",
+      "specialization": "AI, машинное обучение"
+    },
+    {
+      "cluster": "IT",
+      "cluster_name_ru": "Информационные технологии",
+      "name": "РДП.РУ",
+      "description": "Телекоммуникационное оборудование",
+      "revenue_2024": "7.3 млрд руб",
+      "employees": 500,
+      "year_joined": 2016,
+      "website": "rdp.ru",
+      "specialization": "Телеком оборудование"
+    },
+    {
+      "cluster": "Биомед",
+      "cluster_name_ru": "Биомедицинские технологии",
+      "name": "ЭЙДОС-МЕДИЦИНА",
+      "description": "Медицинские симуляторы для обучения врачей",
+      "revenue_2024": "н/д",
+      "employees": 100,
+      "year_joined": 2012,
+      "website": "eidos-medicine.ru",
+      "specialization": "Медицинские тренажеры"
+    },
+    {
+      "cluster": "Биомед",
+      "cluster_name_ru": "Биомедицинские технологии",
+      "name": "ДОКДОК",
+      "description": "Система записи к врачам и онлайн-консультации",
+      "revenue_2024": "671.6 млн руб (2021)",
+      "employees": 200,
+      "year_joined": 2015,
+      "website": "docdoc.ru",
+      "specialization": "Телемедицина"
+    },
+    {
+      "cluster": "Биомед",
+      "cluster_name_ru": "Биомедицинские технологии",
+      "name": "БИОАМИД",
+      "description": "Биохимические препараты",
+      "revenue_2024": "502 млн руб (2019)",
+      "employees": 150,
+      "year_joined": 2014,
+      "website": "bioamid.ru",
+      "specialization": "Биохимия, агротехнологии"
+    },
+    {
+      "cluster": "Биомед",
+      "cluster_name_ru": "Биомедицинские технологии",
+      "name": "КВАЗАР",
+      "description": "Электронная система медосмотров",
+      "revenue_2024": "447.33 млн руб (2020)",
+      "employees": 100,
+      "year_joined": 2016,
+      "website": "quasar.ru",
+      "specialization": "Медицинская автоматизация"
+    },
+    {
+      "cluster": "Биомед",
+      "cluster_name_ru": "Биомедицинские технологии",
+      "name": "НИИ ХИМРАР",
+      "description": "Разработка лекарственных средств",
+      "revenue_2024": "н/д",
+      "employees": 300,
+      "year_joined": 2013,
+      "website": "chimrar.ru",
+      "specialization": "Фармацевтика, биотехнологии"
+    },
+    {
+      "cluster": "Энерготех",
+      "cluster_name_ru": "Энергоэффективные технологии",
+      "name": "РУСАЛ ИТЦ",
+      "description": "Технологии производства алюминия с инертными электродами",
+      "revenue_2024": "2.3 млрд руб (2021)",
+      "employees": 500,
+      "year_joined": 2011,
+      "website": "rusal.ru",
+      "specialization": "Металлургические технологии"
+    },
+    {
+      "cluster": "Энерготех",
+      "cluster_name_ru": "Энергоэффективные технологии",
+      "name": "РФД (Rock Flow Dynamics)",
+      "description": "ПО для моделирования месторождений",
+      "revenue_2024": "капитализация $100 млн",
+      "employees": 200,
+      "year_joined": 2011,
+      "website": "rfdyn.ru",
+      "specialization": "Нефтегазовые технологии"
+    },
+    {
+      "cluster": "Энерготех",
+      "cluster_name_ru": "Энергоэффективные технологии",
+      "name": "ТЕЛЕМАТИЧЕСКИЕ РЕШЕНИЯ",
+      "description": "Беспроводные модули для IoT",
+      "revenue_2024": "999.2 млн руб (2020)",
+      "employees": 150,
+      "year_joined": 2017,
+      "website": "telematics.ru",
+      "specialization": "IoT, телематика"
+    },
+    {
+      "cluster": "Энерготех",
+      "cluster_name_ru": "Энергоэффективные технологии",
+      "name": "О3-КОУТИНГС",
+      "description": "Материалы антикоррозионной защиты",
+      "revenue_2024": "559.87 млн руб (2020)",
+      "employees": 100,
+      "year_joined": 2019,
+      "website": "o3-coatings.ru",
+      "specialization": "Защитные покрытия"
+    },
+    {
+      "cluster": "Промтех",
+      "cluster_name_ru": "Промышленные технологии",
+      "name": "С-ИННОВАЦИИ",
+      "description": "Сверхпроводники для энергетики и транспорта",
+      "revenue_2024": "сегмент рынка $1 млрд",
+      "employees": 100,
+      "year_joined": 2011,
+      "website": "s-innovations.ru",
+      "specialization": "Сверхпроводящие технологии"
+    },
+    {
+      "cluster": "Промтех",
+      "cluster_name_ru": "Промышленные технологии",
+      "name": "НПП ЦИФРОВЫЕ РЕШЕНИЯ",
+      "description": "Проектирование СБИС и радиоэлектроника",
+      "revenue_2024": "275.26 млн руб (2020)",
+      "employees": 130,
+      "year_joined": 2015,
+      "website": "digital-solutions.ru",
+      "specialization": "Микроэлектроника"
+    },
+    {
+      "cluster": "Промтех",
+      "cluster_name_ru": "Промышленные технологии",
+      "name": "СВЕТЛАНА-РОСТ",
+      "description": "СВЧ и оптоэлектронная компонентная база",
+      "revenue_2024": "13.45 млн руб (2020)",
+      "employees": 50,
+      "year_joined": 2017,
+      "website": "svetlana-rost.ru",
+      "specialization": "Электронные компоненты"
+    },
+    {
+      "cluster": "Промтех",
+      "cluster_name_ru": "Промышленные технологии",
+      "name": "ГЕОСПЛИТ",
+      "description": "Технологии маркерного мониторинга нефтегаз",
+      "revenue_2024": "контракт с CNPC $2 млн",
+      "employees": 80,
+      "year_joined": 2016,
+      "website": "geosplit.ru",
+      "specialization": "Нефтесервисные технологии"
+    },
+    {
+      "cluster": "Промтех",
+      "cluster_name_ru": "Промышленные технологии",
+      "name": "ИНТЕХСВЯЗЬ",
+      "description": "Программно-аппаратные телеком комплексы",
+      "revenue_2024": "362.34 млн руб (2020)",
+      "employees": 120,
+      "year_joined": 2018,
+      "website": "intech-com.ru",
+      "specialization": "Телекоммуникационные технологии"
+    }
+  ]
+}

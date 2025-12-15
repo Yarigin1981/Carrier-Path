@@ -1,0 +1,81 @@
+/* Import Stage 1 Styles as Base */
+@import 'visual_stage1.css';
+
+/* Hat Node Styles */
+.hat-node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: var(--c-var-3); /* Purple initial */
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    cursor: pointer;
+    z-index: 60;
+    
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%) scale(var(--s));
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    box-shadow: 0 0 20px rgba(166, 108, 255, 0.4);
+}
+
+.hat-node:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 30px rgba(166, 108, 255, 0.6);
+}
+
+/* Transformed State (The Hat) */
+.hat-node.transformed {
+    background-color: transparent !important;
+    background-image: url('hat_transparent.png'); /* No versioning to keep it simple, checking file manually */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: none;
+    color: transparent;
+    width: 180px;
+    height: 180px;
+    border-radius: 0;
+    mix-blend-mode: normal !important; /* Explicitly normal */
+}
+
+/* Worn State (On Student's Head) */
+.hat-node.worn {
+    left: 25% !important;
+    top: 44% !important; 
+    transform: translate(-50%, -50%) scale(0.8) rotate(-10deg) !important;
+    z-index: 200 !important; 
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+}
+
+/* Trajectory Line */
+#trajectory-path {
+    filter: drop-shadow(0 0 5px rgba(212, 255, 63, 0.5));
+}
+
+.trajectory-active #trajectory-path {
+    opacity: 1 !important;
+    animation: dash 2s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* Highlight Skolkovo Target */
+.bg-node.target-highlight {
+    background-color: #D4FF3F !important; /* Student Green color for path match */
+    color: #000 !important;
+    box-shadow: 0 0 30px #D4FF3F;
+    transform: translate(-50%, -50%) scale(1.4);
+    z-index: 100;
+    opacity: 1;
+}

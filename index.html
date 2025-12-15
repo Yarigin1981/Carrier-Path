@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Карьерный путь - платформа осознанного выбора профессии для школьников. Помогаем найти призвание и построить индивидуальную траекторию развития.">
+    <title>Карьерный путь — Платформа осознанного выбора профессии</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">КП</div>
+                <div class="logo-text">
+                    <span class="logo-title">Карьерный Путь</span>
+                    <span class="logo-subtitle">Гимназия Сколково</span>
+                </div>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-link">О проекте</a></li>
+                <li><a href="#ecosystem" class="nav-link">Экосистема</a></li>
+                <li><a href="#students" class="nav-link">Студентам</a></li>
+                <li><a href="#schools" class="nav-link">Школам</a></li>
+                <li><a href="#mission" class="nav-link">Миссия</a></li>
+            </ul>
+
+            <button class="cta-button">Присоединиться</button>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line animate-in">Найди своё</span>
+                    <span class="title-line animate-in" style="animation-delay: 0.1s">призвание</span>
+                    <span class="gradient-text animate-in" style="animation-delay: 0.2s">с Карьерным путём</span>
+                </h1>
+
+                <p class="hero-description animate-in" style="animation-delay: 0.3s">
+                    Платформа осознанного выбора профессии для школьников.
+                    Помогаем понять свои сильные стороны, построить образовательный маршрут
+                    и соединить мечты с реальными возможностями.
+                </p>
+
+                <div class="hero-stats animate-in" style="animation-delay: 0.4s">
+                    <div class="stat-card">
+                        <div class="stat-number counter" data-target="297">0</div>
+                        <div class="stat-label">ВУЗов России</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number counter" data-target="120">0</div>
+                        <div class="stat-label">Компаний Сколково</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number counter" data-target="8">0</div>
+                        <div class="stat-label">Направлений развития</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta animate-in" style="animation-delay: 0.5s">
+                    <button class="btn btn-primary btn-large">Начать путь</button>
+                    <button class="btn btn-secondary btn-large">Узнать больше</button>
+                </div>
+            </div>
+
+            <div class="hero-visual animate-in" style="animation-delay: 0.6s">
+                <div class="visual-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Профориентация</h3>
+                    <p>Найди своё направление</p>
+                </div>
+                <div class="visual-card">
+                    <div class="card-icon">📚</div>
+                    <h3>Образование</h3>
+                    <p>Построй свой маршрут</p>
+                </div>
+                <div class="visual-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Карьера</h3>
+                    <p>Воплоти свою мечту</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Листай вниз</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems section" id="problems">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Проблемы</span>
+                <h2 class="section-title">Почему дети теряются при выборе профессии</h2>
+                <p class="section-description">
+                    Современные школьники сталкиваются с множеством сложностей на пути к осознанному выбору профессии
+                </p>
+            </div>
+
+            <div class="problems-grid">
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">🔍</div>
+                    <h3>Проблема самоидентификации</h3>
+                    <p>Ребёнок не понимает свой потенциал. Не знает, в чём силён и что ему действительно интересно.</p>
+                </div>
+
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">🌉</div>
+                    <h3>Пропасть между школой и взрослым миром</h3>
+                    <p>Как это — работать? Каким нужно быть? Мир профессий остаётся абстракцией.</p>
+                </div>
+
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">👨‍👩‍👧</div>
+                    <h3>Разрыв между родителями и детьми</h3>
+                    <p>Родители не всегда видят реальные способности ребёнка. Дети не могут объяснить свои интересы.</p>
+                </div>
+
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">🤔</div>
+                    <h3>Паралич выбора</h3>
+                    <p>Нравится всё — как выбрать направление? Ничего не нравится — как найти своё?</p>
+                </div>
+
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">🌪️</div>
+                    <h3>Информационный хаос</h3>
+                    <p>Какие предметы учить? Куда поступать? Где найти достоверную информацию? Кто из ровесников
+                        занимается тем же?</p>
+                </div>
+
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">🏫</div>
+                    <h3>Школы не справляются</h3>
+                    <p>У школ нет инструментов для системной профориентации и построения индивидуальных карьерных
+                        траекторий.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions section" id="solutions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Решения</span>
+                <h2 class="section-title">Как мы решаем эти проблемы</h2>
+                <p class="section-description">
+                    Комплексная платформа, которая связывает учебный процесс, дополнительные занятия и реальный мир
+                    профессий в одну понятную линию
+                </p>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">01</div>
+                    <h3>Помогаем понять себя</h3>
+                    <p>Выявляем сильные стороны, раскрываем потенциал через профориентационные инструменты.</p>
+                </div>
+
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">02</div>
+                    <h3>Даём профессиональную навигацию</h3>
+                    <p>Рекомендуем проверенные тесты. Подключаем экспертов по профориентации.</p>
+                </div>
+
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">03</div>
+                    <h3>Строим образовательный маршрут</h3>
+                    <p>Подсказываем, какие предметы изучать для движения к выбранной специальности.</p>
+                </div>
+
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">04</div>
+                    <h3>Знакомим с реальной работой</h3>
+                    <p>Стажировки, экскурсии на предприятия, презентации от работодателей — профессия перестаёт быть
+                        абстракцией.</p>
+                </div>
+
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">05</div>
+                    <h3>Фильтруем информационный шум</h3>
+                    <p>Только проверенные сайты, структурированные списки литературы, школьная медиатека.</p>
+                </div>
+
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">06</div>
+                    <h3>Открываем мир дополнительного образования</h3>
+                    <p>Курсы в школе, рядом с домом, в городе или онлайн — всё на одной платформе.</p>
+                </div>
+
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">07</div>
+                    <h3>Объединяем единомышленников</h3>
+                    <p>Ровесники работают над проектами вместе.</p>
+                </div>
+
+                <div class="solution-card" data-aos>
+                    <div class="solution-number">08</div>
+                    <h3>Поддерживаем школы</h3>
+                    <p>Консалтинг и модель целеформирующего образования.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section class="ecosystem section" id="ecosystem">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Экосистема</span>
+                <h2 class="section-title">Все участники карьерного пути</h2>
+                <p class="section-description">
+                    Школа в центре. Вокруг — все участники карьерного пути
+                </p>
+            </div>
+
+            <div class="ecosystem-visual" data-aos>
+                <div class="ecosystem-center">
+                    <div class="center-circle">
+                        <div class="center-icon">🏫</div>
+                        <h3>Школа</h3>
+                        <p>Командный центр</p>
+                    </div>
+                </div>
+
+                <div class="ecosystem-orbit orbit-1">
+                    <div class="orbit-node node-1">
+                        <div class="node-icon">🎓</div>
+                        <span>Студенты</span>
+                    </div>
+                    <div class="orbit-node node-2">
+                        <div class="node-icon">👨‍👩‍👧</div>
+                        <span>Родители</span>
+                    </div>
+                </div>
+
+                <div class="ecosystem-orbit orbit-2">
+                    <div class="orbit-node node-3">
+                        <div class="node-icon">🏢</div>
+                        <span>Работодатели</span>
+                    </div>
+                    <div class="orbit-node node-4">
+                        <div class="node-icon">🎯</div>
+                        <span>ВУЗы</span>
+                    </div>
+                    <div class="orbit-node node-5">
+                        <div class="node-icon">📚</div>
+                        <span>Доп. образование</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="participants-grid">
+                <div class="participant-card" data-aos>
+                    <div class="participant-header">
+                        <div class="participant-icon">🎓</div>
+                        <h3>Студенты</h3>
+                        <span class="participant-role">Главные герои платформы</span>
+                    </div>
+                    <p>Всё создаётся для них. Ради них выстраивается весь Карьерный путь: от первых интересов до
+                        осознанного выбора профессии.</p>
+                </div>
+
+                <div class="participant-card" data-aos>
+                    <div class="participant-header">
+                        <div class="participant-icon">🏫</div>
+                        <h3>Школы</h3>
+                        <span class="participant-role">Капитаны и наставники</span>
+                    </div>
+                    <p>Командный центр карьерного пути. Видят картину по всем студентам, помогают выстраивать
+                        индивидуальные траектории.</p>
+                </div>
+
+                <div class="participant-card" data-aos>
+                    <div class="participant-header">
+                        <div class="participant-icon">👨‍👩‍👧</div>
+                        <h3>Родители</h3>
+                        <span class="participant-role">Наблюдатели</span>
+                    </div>
+                    <p>Получают прозрачное представление о шагах и прогрессе, понимают логику выбора и могут поддержать,
+                        а не давить.</p>
+                </div>
+
+                <div class="participant-card" data-aos>
+                    <div class="participant-header">
+                        <div class="participant-icon">📚</div>
+                        <h3>Дополнительное образование</h3>
+                        <span class="participant-role">Конструктор навыков</span>
+                    </div>
+                    <p>Курсы, кружки, репетиторы, лагеря — всё, что формирует реальные навыки. Встраивается в
+                        индивидуальный маршрут ученика.</p>
+                </div>
+
+                <div class="participant-card" data-aos>
+                    <div class="participant-header">
+                        <div class="participant-icon">🏢</div>
+                        <h3>Работодатели</h3>
+                        <span class="participant-role">Маяки</span>
+                    </div>
+                    <p>Показывают направление и вдохновляют. Экскурсии, стажировки, мастерские, обучающие модули.</p>
+                </div>
+
+                <div class="participant-card" data-aos>
+                    <div class="participant-header">
+                        <div class="participant-icon">🎯</div>
+                        <h3>ВУЗы, СПО</h3>
+                        <span class="participant-role">Ориентиры</span>
+                    </div>
+                    <p>Понятные требования к поступлению, перечень программ и специализаций, навигатор по вариантам
+                        продолжения образования.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Section -->
+    <section class="students section" id="students">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Для студентов</span>
+                <h2 class="section-title">Личный кабинет ученика</h2>
+                <p class="section-description">
+                    Всё для осознанного движения к цели
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon">🎯</div>
+                    <h3>Выбор профессии</h3>
+                    <p>Самостоятельно или через профориентационные тесты.</p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon">💡</div>
+                    <h3>Персональные рекомендации</h3>
+                    <p>Платформа подсказывает следующие шаги на карьерном пути.</p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon">📅</div>
+                    <h3>Планирование</h3>
+                    <p>План достижения цели. Календарь занятий. Контроль прогресса.</p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon">👥</div>
+                    <h3>Командная работа</h3>
+                    <p>Объединение со сверстниками для совместных проектов.</p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon">📖</div>
+                    <h3>Обмен знаниями</h3>
+                    <p>Литература и ссылки для друзей. Рекомендации от наставников.</p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon">🏆</div>
+                    <h3>Портфолио</h3>
+                    <p>Школьные и внешние проекты, олимпиады, курсы — наглядная история роста.</p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon">📊</div>
+                    <h3>Визуализация прогресса</h3>
+                    <p>Наглядное продвижение к цели. Прокачка навыков. Достижения — всё на виду.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schools Section -->
+    <section class="schools section" id="schools">
+        <div class="container">
+            <div class="two-column-layout">
+                <div class="column-content" data-aos>
+                    <span class="section-tag">Для школ</span>
+                    <h2 class="section-title">Инструменты для школы</h2>
+                    <p class="section-description">
+                        Командный центр карьерного развития учеников
+                    </p>
+
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Единое пространство</h4>
+                                <p>На странице школы объединены все её ученики, их траектории и достижения.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Гибкое участие</h4>
+                                <p>Школа подключается к развитию карьерных траекторий по желанию. Может сопровождать
+                                    учеников, выстраивать системы наставничества.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Аналитика и наставничество</h4>
+                                <p>Удобные инструменты для отслеживания прогресса и поддержки учеников.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Океан возможностей</h4>
+                                <p>Платформа помогает школе ориентироваться в образовательных ресурсах.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div>
+                                <h4>Собственные программы</h4>
+                                <p>Создание и презентация занятий дополнительного образования. Школьная медиатека.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="column-visual" data-aos>
+                    <div class="dashboard-preview">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">Панель школы</div>
+                            <div class="dashboard-controls">
+                                <span class="control-dot"></span>
+                                <span class="control-dot"></span>
+                                <span class="control-dot"></span>
+                            </div>
+                        </div>
+                        <div class="dashboard-content">
+                            <div class="dashboard-stat">
+                                <div class="stat-value">156</div>
+                                <div class="stat-name">Учеников</div>
+                            </div>
+                            <div class="dashboard-stat">
+                                <div class="stat-value">89%</div>
+                                <div class="stat-name">С траекторией</div>
+                            </div>
+                            <div class="dashboard-stat">
+                                <div class="stat-value">24</div>
+                                <div class="stat-name">Направления</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skolkovo Section -->
+    <section class="skolkovo section">
+        <div class="container">
+            <div class="skolkovo-card" data-aos>
+                <div class="skolkovo-badge">🏫</div>
+                <h2>Гимназия Сколково — сердце проекта</h2>
+                <p class="skolkovo-description">
+                    Центр инноваций в обучении. Площадка для апробации и развития платформы.
+                    Формирование «Карьерного пути» начинается здесь.
+                </p>
+
+                <div class="skolkovo-features">
+                    <div class="skolkovo-feature">
+                        <div class="feature-icon">🔬</div>
+                        <h4>Центр инноваций в обучении</h4>
+                        <p>Площадка для апробации и развития платформы</p>
+                    </div>
+                    <div class="skolkovo-feature">
+                        <div class="feature-icon">🤝</div>
+                        <h4>Координация и поддержка</h4>
+                        <p>Методическое сопровождение всех участников</p>
+                    </div>
+                    <div class="skolkovo-feature">
+                        <div class="feature-icon">📝</div>
+                        <h4>Создание контента</h4>
+                        <p>Разработка обучающих материалов и лучших практик</p>
+                    </div>
+                    <div class="skolkovo-feature">
+                        <div class="feature-icon">🌟</div>
+                        <h4>Ядро экосистемы</h4>
+                        <p>Формирование «Карьерного пути» начинается здесь</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission section" id="mission">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-tag">Миссия</span>
+                <h2 class="section-title">Воплощаем мечты</h2>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card" data-aos>
+                    <div class="mission-icon">👦</div>
+                    <h3>Детям</h3>
+                    <p>Заниматься тем, что по-настоящему нравится</p>
+                </div>
+
+                <div class="mission-card" data-aos>
+                    <div class="mission-icon">👨‍👩‍👧</div>
+                    <h3>Родителям</h3>
+                    <p>Дать детям лучшее образование. Быть спокойными за их будущее</p>
+                </div>
+
+                <div class="mission-card" data-aos>
+                    <div class="mission-icon">🏫</div>
+                    <h3>Школам</h3>
+                    <p>Помочь ученикам с выбором профессии. Создать условия для качественного образования</p>
+                </div>
+
+                <div class="mission-card" data-aos>
+                    <div class="mission-icon">🏢</div>
+                    <h3>Работодателям</h3>
+                    <p>Получить заинтересованных и подготовленных специалистов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos>
+                <h2>Готовы начать свой карьерный путь?</h2>
+                <p>Присоединяйтесь к экосистему осознанного выбора профессии</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large">Стать частью платформы</button>
+                    <button class="btn btn-outline btn-large">Связаться с нами</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <div class="logo-icon">КП</div>
+                        <div class="logo-text">
+                            <span class="logo-title">Карьерный Путь</span>
+                            <span class="logo-subtitle">Гимназия Сколково</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Платформа осознанного выбора профессии для школьников
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Платформа</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">О проекте</a></li>
+                        <li><a href="#ecosystem">Экосистема</a></li>
+                        <li><a href="#students">Для студентов</a></li>
+                        <li><a href="#schools">Для школ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Ресурсы</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">Поддержка</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Контакты</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@careerpath.ru">info@careerpath.ru</a></li>
+                        <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                        <li>Москва, Сколково</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Карьерный Путь. Все права защищены.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">ВК</a>
+                    <a href="#" class="social-link">TG</a>
+                    <a href="#" class="social-link">YT</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

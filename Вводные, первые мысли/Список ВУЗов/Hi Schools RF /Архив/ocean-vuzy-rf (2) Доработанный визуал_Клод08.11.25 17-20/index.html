@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Океан ВУЗов России | Карьерный путь</title>
+    <style>
+:root {
+  /* Цветовая палитра */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background: linear-gradient(135deg, #1e3a5f 0%, #2a5a8a 50%, #4a90c0 100%);
+  color: var(--color-text);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--space-20) var(--space-32);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, var(--color-teal-500), var(--color-teal-600));
+  color: white;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.header-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-16);
+}
+
+.header-stats {
+  display: flex;
+  gap: var(--space-32);
+  font-size: var(--font-size-base);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.stat-value {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+}
+
+.stat-label {
+  color: var(--color-text-secondary);
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 320px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--space-24);
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-section {
+  margin-bottom: var(--space-24);
+}
+
+.filter-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-12);
+}
+
+.search-box {
+  width: 100%;
+  padding: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  transition: border-color 0.2s;
+}
+
+.search-box:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.search-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-4);
+}
+
+.view-toggle {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+.view-btn {
+  flex: 1;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--color-border);
+  background: white;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.view-btn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.view-btn:hover:not(.active) {
+  background: rgba(var(--color-teal-500-rgb), 0.1);
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  padding: var(--space-8);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.checkbox-item:hover {
+  background: rgba(var(--color-brown-600-rgb), 0.05);
+}
+
+.checkbox-item input[type="checkbox"] {
+  margin-right: var(--space-8);
+  cursor: pointer;
+}
+
+.checkbox-label {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.checkbox-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.direction-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: var(--space-8);
+}
+
+.btn {
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: var(--font-family-base);
+}
+
+.btn:hover {
+  background: var(--color-teal-600);
+}
+
+.btn-secondary {
+  background: rgba(var(--color-brown-600-rgb), 0.12);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background: rgba(var(--color-brown-600-rgb), 0.2);
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#oceanCanvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#oceanCanvas:active {
+  cursor: grabbing;
+}
+
+.list-container {
+  flex: 1;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.98);
+  display: none;
+}
+
+.list-container.visible {
+  display: block;
+}
+
+.universities-table {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.universities-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-base);
+}
+
+.universities-table thead {
+  background: rgba(var(--color-teal-500-rgb), 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.universities-table th {
+  padding: var(--space-12) var(--space-16);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  user-select: none;
+}
+
+.universities-table th:hover {
+  background: rgba(var(--color-teal-500-rgb), 0.15);
+}
+
+.universities-table th.sortable::after {
+  content: '↕';
+  margin-left: var(--space-8);
+  opacity: 0.3;
+}
+
+.universities-table th.sorted-asc::after {
+  content: '↑';
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+.universities-table th.sorted-desc::after {
+  content: '↓';
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+.universities-table tbody tr {
+  transition: background-color 0.2s;
+  border-bottom: 1px solid rgba(var(--color-brown-600-rgb), 0.1);
+}
+
+.universities-table tbody tr:hover {
+  background: rgba(var(--color-teal-500-rgb), 0.05);
+  cursor: pointer;
+}
+
+.universities-table td {
+  padding: var(--space-12) var(--space-16);
+  color: var(--color-text);
+}
+
+.direction-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  background: rgba(var(--color-slate-500-rgb), 0.1);
+}
+
+.direction-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.score-cell {
+  font-weight: var(--font-weight-medium);
+}
+
+.multi-badge-small {
+  background: var(--color-primary);
+  color: white;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+}
+
+.active-count {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.legend {
+  position: absolute;
+  bottom: var(--space-16);
+  left: var(--space-16);
+  background: rgba(255, 255, 255, 0.95);
+  padding: var(--space-16);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  max-width: 300px;
+}
+
+.legend-title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-12);
+  color: var(--color-text);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.98);
+  padding: var(--space-16);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1000;
+  max-width: 300px;
+  border: 1px solid var(--color-card-border);
+}
+
+.tooltip.visible {
+  opacity: 1;
+}
+
+.tooltip-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.tooltip-info {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.tooltip-info strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: var(--space-24);
+}
+
+.modal.visible {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  background: rgba(var(--color-brown-600-rgb), 0.12);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.modal-close:hover {
+  background: rgba(var(--color-brown-600-rgb), 0.2);
+}
+
+.modal-header {
+  margin-bottom: var(--space-24);
+}
+
+.modal-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.modal-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
+}
+
+.modal-info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-info-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.modal-info-value {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.multi-badge {
+  display: inline-block;
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    left: -320px;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: left 0.3s;
+  }
+  
+  .sidebar.visible {
+    left: 0;
+  }
+
+  .header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .universities-table {
+    font-size: var(--font-size-sm);
+  }
+
+  .universities-table th,
+  .universities-table td {
+    padding: var(--space-8);
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <h1>
+                    Океан ВУЗов России
+                    <span class="logo-badge">Карьерный путь</span>
+                </h1>
+                <div class="header-subtitle">Интерактивная карта высших учебных заведений РФ</div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">289</span>
+                        <span class="stat-label">ВУЗов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">66</span>
+                        <span class="stat-label">городов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">8</span>
+                        <span class="stat-label">регионов</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <div class="filter-title">Режим отображения</div>
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="viewOcean">
+                            🌊 Океан
+                        </button>
+                        <button class="view-btn" id="viewList">
+                            📋 Список
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">Поиск</div>
+                    <input type="text" id="searchInput" class="search-box" placeholder="Название ВУЗа, город, направление...">
+                    <div class="search-hint">Попробуйте: архитек, медиц, мгу</div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">Направления</div>
+                    <div class="checkbox-list" id="directionFilters"></div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-title">Регионы</div>
+                    <div class="checkbox-list" id="regionFilters"></div>
+                </div>
+
+                <div class="filter-section">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="multiProfileFilter">
+                        <span class="checkbox-label">Только многопрофильные</span>
+                    </label>
+                </div>
+
+                <div class="filter-section">
+                    <button class="btn btn-secondary" id="resetButton">Сбросить все фильтры</button>
+                </div>
+            </aside>
+
+            <div class="canvas-container" id="oceanView">
+                <canvas id="oceanCanvas"></canvas>
+                <div class="active-count" id="activeCount">Показано: 289 / 289</div>
+                <div class="legend">
+                    <div class="legend-title">Легенда</div>
+                    <div id="legendContent"></div>
+                    <div style="margin-top: 12px; font-size: 12px; color: var(--color-text-secondary);">
+                        Размер пузырька = рейтинг (2-8)
+                    </div>
+                </div>
+            </div>
+
+            <div class="list-container" id="listView">
+                <div class="universities-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="name">Название</th>
+                                <th class="sortable" data-sort="city">Город</th>
+                                <th class="sortable" data-sort="region">Регион</th>
+                                <th class="sortable" data-sort="type">Тип</th>
+                                <th class="sortable" data-sort="direction">Направление</th>
+                                <th class="sortable sorted-desc" data-sort="score">Рейтинг</th>
+                                <th>Многопрофильность</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip">
+        <div class="tooltip-name" id="tooltipName"></div>
+        <div class="tooltip-info" id="tooltipInfo"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle"></div>
+                <div class="modal-subtitle" id="modalSubtitle"></div>
+            </div>
+            <div class="modal-info-grid" id="modalInfo"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

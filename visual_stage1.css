@@ -1,0 +1,320 @@
+:root {
+    /* Reference Palette */
+    --c-bg: #000000;
+    --c-student: #D4FF3F;
+    /* Acid Green */
+    --c-parent: #6B9E9E;
+    /* Muted Teal */
+    --c-school: #8F8F8F;
+    /* Grey */
+
+    /* Background Elements Colors */
+    --c-var-1: #FF6B6B;
+    /* Soft Red */
+    --c-var-2: #4ECDC4;
+    /* Teal/Blue */
+    --c-var-3: #A66CFF;
+    /* Purple */
+    --c-var-4: #FFBE0B;
+    /* Orange */
+
+    /* Text */
+    --c-text-main: #000000;
+    /* Text on bright nodes */
+    --c-text-bg: rgba(255, 255, 255, 0.6);
+    /* Slightly brighter text */
+
+    /* Animation */
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--c-bg);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+.universe {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Common Node Styles */
+.node {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.6s var(--ease-out-back);
+    user-select: none;
+}
+
+/* --- Main Actors --- */
+
+/* Student */
+.student-node {
+    width: 120px;
+    height: 120px;
+    background-color: var(--c-student);
+    color: var(--c-text-main);
+    font-weight: 600;
+    font-size: 16px;
+    z-index: 100;
+
+    /* Positioning (Left Centerish) */
+    top: 50%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 40px rgba(212, 255, 63, 0.2);
+    /* Exaggerated spring effect on position properties */
+    transition: left 0.6s cubic-bezier(0.3, 1.6, 0.6, 1), top 0.6s cubic-bezier(0.3, 1.6, 0.6, 1), transform 0.6s;
+}
+
+/* Physics Impacts - Move using Left/Top to avoid Transform conflict with Pulse */
+.student-node.pushed-by-parent {
+    /* Parent from Left-Bottom pushes Student Right-Up */
+    /* Base Left: 25%, Top: 50% */
+    left: calc(25% + 60px);
+    top: calc(50% - 30px);
+}
+
+.student-node.pushed-by-school {
+    /* School from Right-Bottom pushes Student Left-Up */
+    left: calc(25% - 60px);
+    top: calc(50% - 30px);
+}
+
+.student-node.pushed-by-parent.pushed-by-school {
+    /* Squeezed from both sides -> Pushed Up */
+    left: 25%;
+    top: calc(50% - 80px);
+}
+
+/* Hover fixes */
+.student-node:hover {
+    /* Just scale, keeping the current centered transform */
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* We don't need specific pushed-hover rules anymore since we aren't changing transform in pushed states */
+
+.student-node.pulsing {
+    animation: pulse 2s infinite;
+}
+
+/* Parent */
+.parent-node {
+    width: 100px;
+    height: 100px;
+    background-color: var(--c-parent);
+    color: var(--c-text-main);
+    font-weight: 500;
+    font-size: 14px;
+    z-index: 90;
+
+    /* Positioning (Left of Student) */
+    top: 60%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+    opacity: 0.8;
+}
+
+.parent-node.active {
+    opacity: 1;
+    box-shadow: 0 0 30px rgba(107, 158, 158, 0.4);
+}
+
+.parent-node.paired-with-student {
+    /* Move near Student (25%, 50%) */
+    /* Student Radius ~60px, Parent ~50px. Gap 10px. */
+    /* Target: Left 25% - (60+50+10)px ? No, let's use % approximation + calc */
+    left: 18%;
+    top: 55%;
+}
+
+/* School */
+.school-node {
+    width: 110px;
+    height: 110px;
+    background-color: var(--c-school);
+    color: var(--c-text-main);
+    font-weight: 500;
+    font-size: 15px;
+    z-index: 90;
+
+    /* Positioning (Below/Center) */
+    top: 80%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    opacity: 0.7;
+}
+
+.school-node.active {
+    opacity: 1;
+    box-shadow: 0 0 30px rgba(143, 143, 143, 0.4);
+}
+
+.school-node.paired-with-student {
+    /* Move near Student (25%, 50%) */
+    /* Right side? */
+    left: 32%;
+    top: 55%;
+}
+
+/* --- Background Nodes (Bokeh) --- */
+.bg-node {
+    width: 80px;
+    /* Base size */
+    height: 80px;
+    background-color: #333;
+    /* Fallback */
+    color: var(--c-text-bg);
+    font-size: 10px;
+    z-index: 10;
+
+    /* Positioning via inline vars --x, --y */
+    left: var(--x);
+    top: var(--y);
+    /* Scale via inline var --s */
+    transform: translate(-50%, -50%) scale(var(--s));
+
+    opacity: 0.35;
+    /* Dimmed by ~30% from 0.5 */
+    filter: saturate(50%) brightness(0.5);
+    /* Slightly darker */
+    transition: all 0.6s var(--ease-out-back);
+}
+
+/* Color Variants */
+.bg-node.var-1 {
+    background-color: var(--c-var-1);
+}
+
+.bg-node.var-2 {
+    background-color: var(--c-var-2);
+}
+
+.bg-node.var-3 {
+    background-color: var(--c-var-3);
+}
+
+.bg-node.var-4 {
+    background-color: var(--c-var-4);
+}
+
+.bg-node span {
+    pointer-events: none;
+}
+
+.bg-node:hover {
+    /* Scale up by 1.3x relative to its base scale var(--s) */
+    transform: translate(-50%, -50%) scale(calc(var(--s) * 1.3));
+    filter: saturate(100%) brightness(1.3);
+    opacity: 1 !important;
+    /* Override current lit opacity */
+    z-index: 50 !important;
+    /* Bring to very top */
+    cursor: pointer;
+}
+
+/* Active Highlighting Levels */
+
+/* Level 1 is the default state (opacity 0.35, brightness 0.5) defined above */
+
+/* Level 2: One Trigger */
+.bg-node.lit-lev-2 {
+    opacity: 0.6;
+    filter: saturate(80%) brightness(0.9);
+    z-index: 12;
+}
+
+/* Level 3: Two Triggers (Overlap) */
+.bg-node.lit-lev-3 {
+    opacity: 0.8;
+    filter: saturate(100%) brightness(1.2);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    z-index: 13;
+}
+
+/* Level 4: Three Triggers */
+.bg-node.lit-lev-4 {
+    opacity: 0.9;
+    filter: saturate(120%) brightness(1.4);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    z-index: 14;
+}
+
+/* Level 5: Max Brightness (4+ Triggers or Max) */
+.bg-node.lit-lev-5 {
+    opacity: 1.0;
+    filter: saturate(150%) brightness(1.6);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+    z-index: 15;
+}
+
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 40px rgba(212, 255, 63, 0.2);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.05);
+        box-shadow: 0 0 60px rgba(212, 255, 63, 0.5);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 40px rgba(212, 255, 63, 0.2);
+    }
+}
+
+/* Bump Animation (Scale only, since translation is handled by layout) */
+/* Actually, we need to be careful not to override the translation */
+@keyframes bump {
+    0% {
+        transform: translate(var(--tx, -50%), var(--ty, -50%)) scale(1);
+    }
+
+    50% {
+        transform: translate(var(--tx, -50%), var(--ty, -50%)) scale(0.9);
+    }
+
+    100% {
+        transform: translate(var(--tx, -50%), var(--ty, -50%)) scale(1);
+    }
+}
+
+.node.bumping {
+    animation: bump 0.3s ease-out;
+}
+
+.debug-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+#reset-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: #666;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#reset-btn:hover {
+    color: #fff;
+    border-color: #666;
+}

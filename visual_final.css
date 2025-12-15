@@ -1,0 +1,462 @@
+/* Import Stage 1 Styles as Base */
+@import 'visual_stage1.css';
+
+/* Stage 5 Color Schema */
+:root {
+    --c-type-school: #8F8F8F;
+    /* 1. Schools (Grey) */
+    --c-type-uni: #4ECDC4;
+    /* 2. Unis (Teal/Blue) */
+    --c-type-extra: #A66CFF;
+    /* 3. Extra Ed (Purple) */
+    --c-type-subject: #FFBE0B;
+    /* 4. Subjects (Orange) */
+    --c-type-specialty: #FF006E;
+    /* 5. Specialties (Deep Pink/Red) */
+    --c-type-employer: #3A86FF;
+    /* 6. Employers (Blue) */
+    /* 7th color/type is School Main vs Background? Or maybe just var-1/2/3/4 mapping?
+       Prompt asks for "7 types, 7 colors".
+       Let's stick to these mapped types plus Main Actors having their own colors.
+    */
+
+    /* Text */
+    --c-text-main: #000000;
+    --c-text-bg: rgba(255, 255, 255, 0.6);
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--c-bg);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+.universe {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Common Node Styles */
+.node {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.6s var(--ease-out-back);
+    user-select: none;
+}
+
+/* --- Main Actors --- */
+
+/* Student */
+.student-node {
+    width: 120px;
+    height: 120px;
+    background-color: var(--c-student);
+    color: var(--c-text-main);
+    font-weight: 600;
+    font-size: 16px;
+    z-index: 100;
+    top: 50%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+    /* Base transform */
+    box-shadow: 0 0 40px rgba(212, 255, 63, 0.2);
+    transition: left 0.6s cubic-bezier(0.3, 1.6, 0.6, 1), top 0.6s cubic-bezier(0.3, 1.6, 0.6, 1), transform 0.6s;
+}
+
+/* Student Jumping Animation */
+@keyframes jump-pulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    25% {
+        transform: translate(-50%, -60%) scale(1.1);
+    }
+
+    50% {
+        transform: translate(-50%, -40%) scale(0.95);
+    }
+
+    75% {
+        transform: translate(-50%, -55%) scale(1.05);
+    }
+}
+
+.student-node.jumping {
+    animation: jump-pulse 0.8s ease-in-out infinite;
+    box-shadow: 0 0 60px rgba(212, 255, 63, 0.8);
+}
+
+.student-node.pushed-by-parent {
+    left: calc(25% + 150px);
+    /* Move further away */
+    top: calc(50% - 30px);
+}
+
+.student-node.pushed-by-school {
+    left: calc(25% - 150px);
+    top: calc(50% - 30px);
+}
+
+/* Parent */
+.parent-node {
+    width: 100px;
+    height: 100px;
+    background-color: var(--c-parent);
+    color: var(--c-text-main);
+    font-weight: 500;
+    font-size: 14px;
+    z-index: 90;
+    top: 60%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+    opacity: 0.8;
+}
+
+/* Impulse Animation (Spring Push) */
+@keyframes spring-push-right {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    30% {
+        transform: translate(-20%, -50%) scale(1.1);
+    }
+
+    /* Push Right */
+    60% {
+        transform: translate(-60%, -50%) scale(0.95);
+    }
+
+    /* Recoil */
+}
+
+.parent-node.impulse-active {
+    opacity: 1;
+    /* Move to striking distance first via class, then animate */
+    left: 20%;
+    top: 50%;
+    animation: spring-push-right 1s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(107, 158, 158, 0.6);
+}
+
+.parent-node.dimmed {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.8);
+    filter: grayscale(100%);
+}
+
+
+/* School */
+.school-node {
+    width: 110px;
+    height: 110px;
+    background-color: var(--c-school);
+    color: var(--c-text-main);
+    font-weight: 500;
+    font-size: 15px;
+    z-index: 90;
+    top: 80%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    opacity: 0.7;
+}
+
+@keyframes spring-push-left {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    30% {
+        transform: translate(-80%, -50%) scale(1.1);
+    }
+
+    /* Push Left */
+    60% {
+        transform: translate(-40%, -50%) scale(0.95);
+    }
+
+    /* Recoil */
+}
+
+.school-node.impulse-active {
+    opacity: 1;
+    left: 30%;
+    top: 50%;
+    animation: spring-push-left 1s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(143, 143, 143, 0.6);
+}
+
+.school-node.dimmed {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.8);
+    filter: grayscale(100%);
+}
+
+
+/* --- Background Nodes (Bokeh) --- */
+.bg-node {
+    width: 80px;
+    height: 80px;
+    background-color: #333;
+    /* Fallback */
+    color: var(--c-text-bg);
+    font-size: 10px;
+    z-index: 10;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%) scale(var(--s));
+    opacity: 0.35;
+    filter: saturate(50%) brightness(0.5);
+    transition: all 0.8s var(--ease-out-back);
+    /* Slower transition for nicer movement */
+}
+
+/* Coloring by Type */
+.bg-node.school-bg {
+    background-color: var(--c-type-school);
+}
+
+.bg-node.university {
+    background-color: var(--c-type-uni);
+}
+
+.bg-node.extra {
+    background-color: var(--c-type-extra);
+}
+
+.bg-node.subject {
+    background-color: var(--c-type-subject);
+}
+
+.bg-node.specialty {
+    background-color: var(--c-type-specialty);
+}
+
+.bg-node.employer {
+    background-color: var(--c-type-employer);
+}
+
+/* Highlight State (2x scale, bright) */
+.bg-node.highlight-active {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(2.0) !important;
+    /* Requested 2x size */
+    z-index: 200 !important;
+    filter: saturate(120%) brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Dimmed state for non-active nodes during scenarios */
+.bg-node.global-dim {
+    opacity: 0.1 !important;
+    filter: grayscale(100%) !important;
+    z-index: 1 !important;
+}
+
+.bg-node:hover {
+    transform: translate(-50%, -50%) scale(1.5);
+    filter: saturate(100%) brightness(1.2);
+    opacity: 1 !important;
+    z-index: 150 !important;
+}
+
+/* --- STAGE 6: CONSTELLATION FINALE --- */
+
+/* Starry Sky Background */
+.universe.starry-night {
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    overflow: hidden;
+}
+
+/* Procedural Stars (Pseudo-element) */
+.universe.starry-night::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(1px 1px at 10% 10%, white, transparent),
+        radial-gradient(1px 1px at 20% 40%, white, transparent),
+        radial-gradient(1px 1px at 30% 70%, white, transparent),
+        radial-gradient(2px 2px at 40% 20%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(2px 2px at 60% 80%, white, transparent),
+        radial-gradient(1px 1px at 70% 30%, white, transparent),
+        radial-gradient(2px 2px at 80% 60%, white, transparent),
+        radial-gradient(1px 1px at 90% 10%, white, transparent),
+        radial-gradient(1px 1px at 15% 85%, white, transparent),
+        radial-gradient(2px 2px at 85% 25%, white, transparent);
+    background-size: 50% 50%;
+    opacity: 0;
+    transition: opacity 2s ease-in;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.universe.starry-night::before {
+    opacity: 1;
+    /* Fade in via parent class change */
+}
+
+/* Constellation Nodes (The Stars) */
+.node.star-node {
+    /* Keep structure (text) but look like a star */
+    background-color: #fff !important;
+    /* White core */
+    color: transparent !important;
+    /* Hide text initially? User said "preserving structure", usually constellation has labels. 
+                                      Let's keep text but make it look ethereal. */
+    color: rgba(255, 255, 255, 0.8) !important;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 0 10px 2px rgba(255, 255, 255, 0.8),
+        0 0 20px 5px rgba(78, 205, 196, 0.4);
+    /* Cyan glow */
+    border: 2px solid white;
+    transform: translate(-50%, -50%) scale(1.0) !important;
+    /* Smaller than bubble */
+    z-index: 300 !important;
+    transition: all 1.5s ease-in-out;
+}
+
+/* Brightest Star (Rosatom) */
+.node.star-node.brightest {
+    transform: translate(-50%, -50%) scale(2.5) !important;
+    /* Big star */
+    box-shadow:
+        0 0 20px 5px rgba(255, 255, 255, 1.0),
+        0 0 40px 10px rgba(58, 134, 255, 0.6),
+        /* Blue glow */
+        0 0 80px 20px rgba(58, 134, 255, 0.3);
+    z-index: 310 !important;
+}
+
+/* Background Stars Dimming */
+.universe.starry-night .bg-node:not(.star-node) {
+    opacity: 0 !important;
+    /* Hide everything else */
+    transition: opacity 2s ease-out;
+}
+
+.universe.starry-night .student-node,
+.universe.starry-night .parent-node,
+.universe.starry-night .school-node {
+    /* Main actors stay? Or become part of constellation? 
+        Student is the start. Parent/School are support.
+        Let's keep them visible but perhaps styled?
+        The prompt says "balloons turn into constellation".
+        Let's assume Main Actors stay as anchors but maybe glow too.
+     */
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.debug-controls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+/* Hat Node Styles */
+.hat-node {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #A66CFF;
+    /* Purple */
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 11px;
+
+    z-index: 1000 !important;
+    /* High Z */
+
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%) scale(var(--s));
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(166, 108, 255, 0.4);
+}
+
+.hat-node:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 30px rgba(166, 108, 255, 0.6);
+}
+
+/* Transformed State (The Hat) */
+.hat-node.transformed {
+    background-color: transparent !important;
+    background-image: url('hat_transparent.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: none;
+    color: transparent;
+    width: 180px;
+    height: 180px;
+    border-radius: 0;
+    /* БЕЗ mix-blend-mode! */
+}
+
+/* Worn State (On Student's Head) */
+.hat-node.worn {
+    left: 25% !important;
+    top: 44% !important;
+    transform: translate(-50%, -50%) scale(0.8) rotate(-10deg) !important;
+    z-index: 200 !important;
+    /* Выше чем у student (z-index: 100) */
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    pointer-events: none;
+}
+
+/* Trajectory Line */
+#trajectory-path {
+    filter: drop-shadow(0 0 5px rgba(212, 255, 63, 0.5));
+}
+
+.trajectory-active #trajectory-path {
+    opacity: 1 !important;
+    animation: dash 2s linear infinite;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: -30;
+    }
+}
+
+/* Highlight Skolkovo Target */
+.bg-node.target-highlight {
+    background-color: #D4FF3F !important;
+    /* Student Green color for path match */
+    color: #000 !important;
+    box-shadow: 0 0 30px #D4FF3F;
+    transform: translate(-50%, -50%) scale(1.4);
+    z-index: 100;
+    opacity: 1;
+}
